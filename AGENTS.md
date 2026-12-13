@@ -54,7 +54,7 @@ use the editor.
 - Limit station screens and reports to operational readings and condition; omit environmental and financial metrics to keep the customer focused on system performance.
 - Share per-inverter readings between station overview and report, preserving provider power semantics and unavailable battery counts; Deye device power is PV while Solis device power is AC output.
 - Use the shared Shadcn calendar with an isolated Arabic date label for station daily charts, avoiding browser-native date segment reordering on mobile.
-- Use StationDisplay for both staff and customer station screens: desktop-only reflowing zoom and unscaled controls preserve phone layout and PDF export.
+- Use StationDisplay for both staff and customer station screens with only a desktop full-screen control; the owner removed zoom, and the laptop flow diagram sizes to viewport height so it stays fully visible.
 - Authorize private station portals with hashed, expiring, revocable station-specific bearer links; never broaden them into phone-based customer identity.
 - Store portal service requests in support_tickets after link verification so staff can handle them in the existing support queue.
 - Exclude portal credentials and readings from persistent Query snapshots and hide global assistant tools on portal pages to keep customer access isolated.
