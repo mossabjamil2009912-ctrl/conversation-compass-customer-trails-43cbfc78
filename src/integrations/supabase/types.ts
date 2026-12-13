@@ -1070,6 +1070,72 @@ export type Database = {
           },
         ]
       }
+      station_noc_metadata: {
+        Row: {
+          city: string
+          system_id: string
+          vital: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          city?: string
+          system_id: string
+          vital?: boolean
+        }
+        Update: {
+          city?: string
+          system_id?: string
+          vital?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "station_noc_metadata_system_id_fkey"
+            columns: ["system_id"]
+            isOneToOne: true
+            referencedRelation: "monitored_systems"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      station_portal_links: {
+        Row: {
+          created_at: string
+          customer_phone: string
+          expires_at: string
+          id: string
+          revoked_at: string | null
+          system_id: string
+          token_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          customer_phone: string
+          expires_at: string
+          id?: string
+          revoked_at?: string | null
+          system_id: string
+          token_hash: string
+        }
+        Update: {
+          created_at?: string
+          customer_phone?: string
+          expires_at?: string
+          id?: string
+          revoked_at?: string | null
+          system_id?: string
+          token_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "station_portal_links_system_id_fkey"
+            columns: ["system_id"]
+            isOneToOne: false
+            referencedRelation: "monitored_systems"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       station_reports: {
         Row: {
           code: string

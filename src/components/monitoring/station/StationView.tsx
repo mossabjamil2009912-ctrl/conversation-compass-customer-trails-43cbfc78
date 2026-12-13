@@ -18,6 +18,12 @@ import { InverterReadings } from "./InverterReadings";
 import { compareProduction, measuredTotal, sourceAnalysis } from "./station-analytics";
 import { alarmAr, shiftDate, stationAddress, todayFor, type Range } from "./station-utils";
 
+const STATE: Record<number, { t: string; c: string }> = {
+  1: { t: "متصلة", c: "bg-emerald-100 text-emerald-800" },
+  2: { t: "غير متصلة", c: "bg-muted text-muted-foreground" },
+  3: { t: "تنبيه", c: "bg-amber-100 text-amber-800" },
+};
+
 import { stationText, stationValue } from "./station-units";
 import { isLoadSupplied, stationState } from "@/lib/telemetry/alerts";
 

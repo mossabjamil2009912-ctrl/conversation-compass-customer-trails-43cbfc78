@@ -8,6 +8,34 @@
       "when": 1797203035564,
       "tag": "0000_restore_actes_application",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797203216913,
+      "tag": "0001_import_actes_sanitized_records",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797203222161,
+      "tag": "0002_protect_actes_storage",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797203225608,
+      "tag": "0003_station_customer_portal",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797203228985,
+      "tag": "0004_station_noc_metadata",
+      "breakpoints": true
     }
   ]
 }
