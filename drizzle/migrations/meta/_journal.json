@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797203035564,
+      "tag": "0000_restore_actes_application",
+      "breakpoints": true
+    }
+  ]
+}

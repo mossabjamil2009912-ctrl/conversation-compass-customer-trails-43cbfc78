@@ -1,0 +1,18 @@
+import { createServerFn } from '@tanstack/react-start';
+import { z } from 'zod';
+const access = z.object({ pw: z.string().min(1).max(200) });
+export const getNoc = createServerFn({ method: 'POST' }).inputValidator(d => access.parse(d)).handler(async ({ data }) => {
+  const { loadNoc, verifyNoc } = await import('./noc.server');
+  verifyNoc(data.pw);
+  return loadNoc();
+});
+export const saveNocMetadata = createServerFn({ method: 'POST' }).inputValidator(d => access.extend({ systemId: z.string().uuid(), city: z.string().trim().max(80), vital: z.boolean() }).parse(d)).handler(async ({ data }) => {
+  const { verifyNoc } = await import('./noc.server');
+  verifyNoc(data.pw);
+  const { supabaseAdmin: db } = await import('./db.server');
+  const { data: station, error: stationError } = await db.from('monitored_systems').select('id').eq('id', data.systemId).eq('active', true).maybeSingle();
+  if (stationError || !station) throw new Error('المحطة غير متاحة');
+  const { error } = await db.from('station_noc_metadata').upsert({ system_id: data.systemId, city: data.city, vital: data.vital });
+  if (error) throw new Error('تعذر حفظ التصنيف');
+  return { ok: true };
+});

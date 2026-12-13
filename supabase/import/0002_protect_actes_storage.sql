@@ -1,0 +1,1 @@
+CREATE POLICY "ACTES verified server storage access" ON storage.objects FOR ALL TO service_role USING (bucket_id IN ('crm-attachments','catalogs','study-files')) WITH CHECK (bucket_id IN ('crm-attachments','catalogs','study-files'));

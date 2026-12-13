@@ -29,19 +29,33 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-## Linting
+## Application architecture
+- Preserve the imported ACTES feature modules and file-based routes; this migration retains the original user experience.
+- Keep n8n calls in `src/lib/n8n.server.ts` through the linked workspace connector, after caller verification; credentials must never enter browser code.
+- Re-upload imported asset pointers into this project's asset storage and update all references; pointers belong to their source project.
+- Keep original custom access boundaries until account exports permit a verified Cloud identity migration; never infer account ownership from a name or phone alone.
+- Keep external schedules and caller cutover inactive until explicitly approved; importing code must not trigger messages or change live workflows.
+- Use the shared dated multi-channel energy classifier for station status; supplied loads still override source faults, while SOC and missing or stale readings never prove operation. Keep NOC instantaneous freshness separate from the operational window.
+- Use the shared uploaded ACTES wordmark for every station logo and card watermark, regardless of dedicated logos, to maintain the owner's unified station branding.
+- Use the station brand color token for logo borders in both the list and detail header, so each frame follows its inverter brand consistently.
+- Keep station frame glow in shared CSS using brand tokens and respect reduced motion; animate only the border and shadow to preserve logo appearance and layout.
 
-The `lint` script runs Oxlint with the rules in `oxlint.config.ts`.
-Run it after changing code and fix each finding in the code: do not disable a
-rule, add an ignore or add a cast. Fix type errors first.
+- Keep brand selection inline above the monitoring list, with a combined All view; switching brands must not require a separate selection screen.
+- Sort monitoring lists by their displayed station name using Arabic-aware comparison after filtering, so every view keeps the owner's alphabetical order.
 
-Common findings:
+- Use the shared station-working style for operational status labels, independent of application and inverter brand colors, so working stations remain visibly green.
+- Reject all-empty or undated telemetry during polling and classify stored all-empty readings as stopped; a request timestamp must never imply a working station.
+- Keep the monitoring entry button on the main screen only, not in either Paths Hub menu, to avoid duplicate navigation; preserve restored views and access checks.
+- Use the shared stationState classifier for list and assistant saved snapshots; summarize every authorized station with timestamps, bound database concurrency, and reserve vendor lookups for one explicitly named station with saved-data fallback.
+- Keep station reports in a single-page layout with an animated HTML preview and static directional arrows in PDF; use the optional single-page export mode only for station reports, preserving quotation pagination.
+- Limit station screens and reports to operational readings and condition; omit environmental and financial metrics to keep the customer focused on system performance.
+- Share per-inverter readings between station overview and report, preserving provider power semantics and unavailable battery counts; Deye device power is PV while Solis device power is AC output.
+- Use the shared Shadcn calendar with an isolated Arabic date label for station daily charts, avoiding browser-native date segment reordering on mobile.
+- Use StationDisplay for both staff and customer station screens: desktop-only reflowing zoom and unscaled controls preserve phone layout and PDF export.
+- Authorize private station portals with hashed, expiring, revocable station-specific bearer links; never broaden them into phone-based customer identity.
+- Store portal service requests in support_tickets after link verification so staff can handle them in the existing support queue.
+- Exclude portal credentials and readings from persistent Query snapshots and hide global assistant tools on portal pages to keep customer access isolated.
+- Keep the NOC behind verified dashboard staff access, use private non-persisted Query data and bounded latest-reading reads, and store explicit city/vital assignments separately to preserve station identity and customer access.
+- Keep NOC PV and load counters separate, exclude readings older than its displayed freshness window and never treat absent telemetry as a confirmed physical outage; this avoids double counting and false alarms.
 
-- Unhandled promise: `await` it, return it or give it a `.catch()`. Use `void`
-  only when a failure needs no handling.
-- `as` cast: check the value instead.
-- `sort()` or `reverse()`: use `toSorted()` or `toReversed()`.
-- Impure render: read the clock, random values and refs in an effect or a
-  handler.
-- Component defined inside a component: move it to module level.
-- File over 600 lines: move a component, hook or helper into its own file.
+- Render NOC energy flows from freshness-filtered saved readings with shared flow direction semantics; never infer battery power from SOC or animate missing channels. Keep the bright NOC palette isolated from station and report styles.

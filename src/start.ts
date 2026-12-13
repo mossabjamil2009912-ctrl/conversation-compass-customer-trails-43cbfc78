@@ -1,6 +1,20 @@
 import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/react-start";
 
 import { renderErrorPage } from "./lib/error-page";
+import { fetchWithQuoteSession, QUOTE_SESSION_HEADER } from "./lib/quote-session-transport";
+import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
+
+const quoteUserTransport = createMiddleware({ type: "function" })
+  .client(({ next }) => next({ fetch: fetchWithQuoteSession }))
+  .server(async ({ next }) => {
+    const result = await next();
+    if (process.env["QUOTE_SESSION_SECRET"]) {
+      const { sealQuoteUserSession } = await import("./lib/quote-access.server");
+      const { setResponseHeader } = await import("@tanstack/react-start/server");
+      setResponseHeader(QUOTE_SESSION_HEADER, await sealQuoteUserSession(process.env["QUOTE_SESSION_SECRET"]));
+    }
+    return result;
+  });
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
   try {
@@ -26,10 +40,11 @@ const csrfMiddleware = createCsrfMiddleware({
 
 // requestMiddleware runs on every request; functionMiddleware only on server functions, where
 // client sendContext is unvalidated input. Append to these arrays, never replace them.
-// Enabling Lovable Cloud adds functionMiddleware: [attachSupabaseAuth], the bearer token that
+// Enabling Lovable Cloud adds functionMiddleware: [attachSupabaseAuth, quoteUserTransport], the bearer token that
 // requireSupabaseAuth server functions need. Add it by hand only if Lovable Cloud or a
 // user-managed Supabase project is connected, no middleware here sets Authorization, and the
 // project did not intentionally replace it.
 export const startInstance = createStart(() => ({
+  functionMiddleware: [attachSupabaseAuth, quoteUserTransport],
   requestMiddleware: [errorMiddleware, csrfMiddleware],
 }));

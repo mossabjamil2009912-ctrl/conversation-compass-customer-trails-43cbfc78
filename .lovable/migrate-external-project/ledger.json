@@ -1,0 +1,105 @@
+{
+  "source": "https://github.com/mossabjamil2009912-ctrl/conversation-compass-customer-trails-c7de9468",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "src",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "Original ACTES screens and routes imported; representative sales/catalog CRUD verified."
+    },
+    {
+      "capability": "schema",
+      "source": "drizzle/migrations",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "33 original application tables plus catalog_sync_skips applied with private access."
+    },
+    {
+      "capability": "records",
+      "source": "data/backup",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "Sanitized supplied snapshot imported; customers=81, messages=2320, catalog_items=181, catalogs=64, user_team=5 checked."
+    },
+    {
+      "capability": "auth identities",
+      "source": "not exported",
+      "outcome": "migrate",
+      "status": "blocked",
+      "next_action": "Obtain verified email and original ID user export"
+    },
+    {
+      "capability": "authorization",
+      "source": "custom password and quote sessions",
+      "outcome": "migrate",
+      "status": "partial",
+      "next_action": "Original admin password and encrypted quote boundaries preserved; Cloud identity migration awaits account export with verified emails."
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "923 asset pointers and public files",
+      "outcome": "transfer",
+      "status": "partial",
+      "next_action": "923 pointer assets and additional large PDF transferred; 125 private catalog files restored. Private chat/study/engineer attachments need original export."
+    },
+    {
+      "capability": "external providers",
+      "source": "n8n, SMS, Deye, Solis, Firebase, AI, GitHub",
+      "outcome": "preserve",
+      "status": "partial",
+      "next_action": "n8n connection/API verified and original send/media paths found; SMS/Deye/Solis/Firebase need original service credentials; AI retained but not billed/tested."
+    },
+    {
+      "capability": "public endpoints",
+      "source": "src/routes/api/public",
+      "outcome": "preserve",
+      "status": "partial",
+      "next_action": "Source endpoints retained with original caller/token checks. No live message or paid provider path exercised."
+    },
+    {
+      "capability": "callbacks",
+      "source": "source customer and report links",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Update external caller URLs after publish"
+    },
+    {
+      "capability": "webhooks",
+      "source": "n8n workflow exports",
+      "outcome": "preserve",
+      "status": "partial",
+      "next_action": "actes-send and actes-media verified in existing active workflows; server calls use linked gateway. No actual WhatsApp delivery tested."
+    },
+    {
+      "capability": "schedules",
+      "source": "source job endpoints",
+      "outcome": "preserve",
+      "status": "blocked",
+      "next_action": "Owner approval before activation"
+    },
+    {
+      "capability": "secrets",
+      "source": "source .env excluded",
+      "outcome": "configure",
+      "status": "partial",
+      "next_action": "Admin password, bot secret and generated encrypted session secret configured; other retained providers await secure credential setup."
+    },
+    {
+      "capability": "cutover",
+      "source": "existing live app",
+      "outcome": "pending",
+      "status": "blocked",
+      "next_action": "Publish and update external callers when authorized"
+    },
+    {
+      "capability": "verification",
+      "source": "browser and tests",
+      "outcome": "verify",
+      "status": "partial",
+      "next_action": "650 tests/108 files passed; build OK; browser sales/catalog/mobile and temporary create/read/update/delete passed. Provider/auth-user verification remains blocked."
+    }
+  ],
+  "code_migration": "ready",
+  "migration_complete": false
+}
