@@ -1,9 +1,6 @@
-import { validCustomerSettingsPassword } from "./customer-link.server";
 import type { NocStation } from "./noc";
-export function verifyNoc(pw: string) {
-  if (!validCustomerSettingsPassword(pw, process.env["DASHBOARD_PASSWORD"]))
-    throw new Error("غير مصرح؛ تحقق من كلمة مرور المسؤول");
-}
+/** The owner chose an open NOC: no password is required to view or classify stations. */
+export function verifyNoc(_pw?: string) {}
 export async function loadNoc() {
   const { supabaseAdmin: db } = await import("./db.server");
   const { data: systems, error } = await db

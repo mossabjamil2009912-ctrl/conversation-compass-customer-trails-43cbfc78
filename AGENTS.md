@@ -58,7 +58,7 @@ use the editor.
 - Authorize private station portals with hashed, expiring, revocable station-specific bearer links; never broaden them into phone-based customer identity.
 - Store portal service requests in support_tickets after link verification so staff can handle them in the existing support queue.
 - Exclude portal credentials and readings from persistent Query snapshots and hide global assistant tools on portal pages to keep customer access isolated.
-- Keep the NOC behind verified dashboard staff access, use private non-persisted Query data and bounded latest-reading reads, and store explicit city/vital assignments separately to preserve station identity and customer access.
+- The NOC opens without any password by owner choice; use private non-persisted Query data and bounded latest-reading reads, and store explicit city/vital assignments separately to preserve station identity and customer access.
 - Keep NOC PV and load counters separate, exclude readings older than its displayed freshness window and never treat absent telemetry as a confirmed physical outage; this avoids double counting and false alarms.
 
 - Render NOC energy flows from freshness-filtered saved readings with shared flow direction semantics; never infer battery power from SOC or animate missing channels. Keep the bright NOC palette isolated from station and report styles.

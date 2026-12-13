@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-const access = z.object({ pw: z.string().min(1).max(200) });
+const access = z.object({ pw: z.string().max(200).optional() });
 export const getNoc = createServerFn({ method: "POST" })
   .inputValidator((d) => access.parse(d))
   .handler(async ({ data }) => {

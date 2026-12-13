@@ -4,7 +4,6 @@ import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { getNoc } from "@/lib/noc.functions";
 import { NocWallboard } from "@/components/monitoring/NocWallboard";
-import { rememberedAdmin } from "@/lib/remembered-admin";
 import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/noc")({
   head: () => ({
@@ -25,57 +24,31 @@ export const Route = createFileRoute("/noc")({
 });
 function NocPage() {
   const get = useServerFn(getNoc);
-  const [password, setPassword] = useState(""),
-    [access, setAccess] = useState<{
-      pw: string;
-      initial: Awaited<ReturnType<typeof getNoc>>;
-    } | null>(null);
-  useEffect(() => {
-    setPassword(rememberedAdmin() ?? "");
-  }, []);
+  const [initial, setInitial] = useState<Awaited<ReturnType<typeof getNoc>> | null>(null);
   const enter = useMutation({
-    mutationFn: () => get({ data: { pw: password } }),
-    onSuccess: (initial) => setAccess({ pw: password, initial }),
+    mutationFn: () => get({ data: {} }),
+    onSuccess: setInitial,
   });
-  if (access)
-    return (
-      <NocWallboard
-        pw={access.pw}
-        initial={access.initial}
-        onLogout={() => {
-          setAccess(null);
-          setPassword("");
-        }}
-      />
-    );
+  const { mutate } = enter;
+  useEffect(() => {
+    mutate();
+  }, [mutate]);
+  if (initial) return <NocWallboard pw="" initial={initial} onLogout={() => history.back()} />;
   return (
     <main dir="rtl" className="noc-screen noc-gate">
-      <form
-        className="noc-panel"
-        onSubmit={(e) => {
-          e.preventDefault();
-          enter.mutate();
-        }}
-      >
+      <div className="noc-panel">
         <span className="noc-eyebrow">ACTES NOC</span>
         <h1>غرفة عمليات أكتس</h1>
-        <p>شاشة الإدارة الموحدة للمحطات والمنشآت الحيوية</p>
-        <label htmlFor="noc-password">كلمة مرور المسؤول</label>
-        <input
-          id="noc-password"
-          type="password"
-          autoComplete="current-password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-          maxLength={200}
-        />
-        <Button type="submit" disabled={!password || enter.isPending}>
-          {enter.isPending ? "جارٍ التحقق وتحميل المحطات..." : "فتح غرفة العمليات"}
-        </Button>
-        {enter.isError && <p role="alert">تعذر الدخول؛ تحقق من كلمة المرور والاتصال.</p>}
+        {enter.isError ? (
+          <>
+            <p role="alert">تعذر تحميل المحطات؛ تحقق من الاتصال.</p>
+            <Button onClick={() => mutate()}>إعادة المحاولة</Button>
+          </>
+        ) : (
+          <p>جارٍ تحميل المحطات...</p>
+        )}
         <Link to="/">الرجوع للرئيسية</Link>
-      </form>
+      </div>
     </main>
   );
 }
