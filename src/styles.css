@@ -955,11 +955,12 @@ body:has(.energy-flow) .app-watermark img {
 
 /* Dedicated TV palette: independent of the customer's station theme. */
 .noc-screen {
-  --noc-bg: oklch(0.9 0.06 225);
+  --noc-bg: oklch(1 0 0);
+  --noc-soft: oklch(0.975 0.004 250);
   --noc-panel: oklch(1 0 0);
   --noc-text: oklch(0.29 0.05 250);
   --noc-muted: oklch(0.47 0.045 250);
-  --noc-line: oklch(0.82 0.06 225);
+  --noc-line: oklch(0.88 0.012 250);
   --noc-accent: oklch(0.51 0.14 155);
   --noc-warning: oklch(0.57 0.15 65);
   --noc-danger: oklch(0.55 0.21 25);
@@ -968,18 +969,7 @@ body:has(.energy-flow) .app-watermark img {
   --noc-grid: oklch(0.53 0.18 250);
   --noc-battery: oklch(0.53 0.2 305);
   --noc-shadow: 0 8px 28px color-mix(in oklch, var(--noc-grid) 9%, transparent);
-  background:
-    radial-gradient(
-      ellipse at 80% 0%,
-      oklch(0.95 0.04 215 / 0.9),
-      transparent 50%
-    ),
-    radial-gradient(
-      ellipse at 0% 60%,
-      color-mix(in oklch, var(--noc-accent) 8%, transparent),
-      transparent 40%
-    ),
-    linear-gradient(180deg, oklch(0.92 0.055 220), var(--noc-bg));
+  background: var(--noc-bg);
   color: var(--noc-text);
   min-height: 100dvh;
   padding: clamp(16px, 2vw, 44px);
@@ -1000,6 +990,7 @@ body:has(.energy-flow) .app-watermark img {
   width: clamp(95px, 8vw, 180px);
   height: auto;
   border-radius: 12px;
+  border: 1px solid var(--noc-line);
   background: var(--noc-panel);
   padding: 8px;
 }
@@ -1193,7 +1184,7 @@ body:has(.energy-flow) .app-watermark img {
   border: 1px solid var(--noc-line);
   border-radius: 12px;
   padding: 18px;
-  background: var(--noc-bg);
+  background: var(--noc-soft);
 }
 .noc-city-heading {
   display: flex;
@@ -1350,7 +1341,7 @@ body:has(.energy-flow) .app-watermark img {
 }
 .noc-screen input:not([type="checkbox"]),
 .noc-screen select {
-  background: var(--noc-bg);
+  background: var(--noc-soft);
   border: 1px solid var(--noc-line);
   border-radius: 8px;
   padding: 10px;
@@ -1524,7 +1515,7 @@ body:has(.noc-screen) .app-watermark {
 .noc-flow-condition {
   padding: 5px 9px;
   border-radius: 20px;
-  background: var(--noc-bg);
+  background: var(--noc-soft);
 }
 .noc-flow-condition.is-working {
   color: var(--noc-load);
