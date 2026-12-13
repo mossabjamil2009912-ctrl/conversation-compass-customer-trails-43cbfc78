@@ -4,7 +4,21 @@ import { useSyncExternalStore } from "react";
 // assistant bubble applies customer behaviour on both.
 let count = 0;
 const subs = new Set<() => void>();
-export function enterCustomerMode() { count++; subs.forEach((f) => f()); return () => { count--; subs.forEach((f) => f()); }; }
+export function enterCustomerMode() {
+  count++;
+  subs.forEach((f) => f());
+  return () => {
+    count--;
+    subs.forEach((f) => f());
+  };
+}
 export function useCustomerMode() {
-  return useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, () => count > 0, () => false);
+  return useSyncExternalStore(
+    (f) => {
+      subs.add(f);
+      return () => subs.delete(f);
+    },
+    () => count > 0,
+    () => false,
+  );
 }

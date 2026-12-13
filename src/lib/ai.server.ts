@@ -1,7 +1,12 @@
 import { streamResponse, GatewayError } from "@lovable.dev/ai-gateway";
 
 export class AiError extends Error {
-  constructor(public status: number, msg: string) { super(msg); }
+  constructor(
+    public status: number,
+    msg: string,
+  ) {
+    super(msg);
+  }
 }
 
 export async function askAI(opts: {
@@ -15,7 +20,18 @@ export async function askAI(opts: {
       instructions: opts.instructions,
       input: opts.input,
       reasoning: { effort: "low" },
-      ...(opts.schema ? {text: {format: {type: "json_schema" as const, name: opts.schema.name, strict: true, schema: opts.schema.schema}}} : {}),
+      ...(opts.schema
+        ? {
+            text: {
+              format: {
+                type: "json_schema" as const,
+                name: opts.schema.name,
+                strict: true,
+                schema: opts.schema.schema,
+              },
+            },
+          }
+        : {}),
     });
     let out = "";
     for await (const event of stream) {

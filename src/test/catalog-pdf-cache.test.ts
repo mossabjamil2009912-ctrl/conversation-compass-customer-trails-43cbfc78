@@ -27,7 +27,10 @@ describe("catalog PDF replacement", () => {
     const put = mockCache("/storage/v1/object/sign/catalogs/files/old.pdf");
     const fetcher = vi.fn(async () => new Response("new-pdf"));
     vi.stubGlobal("fetch", fetcher);
-    const blob = await loadCatalogPdf("catalog-1", "https://example.com/storage/v1/object/sign/catalogs/files/new.pdf?token=one");
+    const blob = await loadCatalogPdf(
+      "catalog-1",
+      "https://example.com/storage/v1/object/sign/catalogs/files/new.pdf?token=one",
+    );
     expect(await text(blob)).toBe("new-pdf");
     expect(fetcher).toHaveBeenCalledTimes(1);
     expect(put).toHaveBeenCalledTimes(1);
@@ -37,7 +40,10 @@ describe("catalog PDF replacement", () => {
     mockCache("/storage/v1/object/sign/catalogs/files/new.pdf");
     const fetcher = vi.fn();
     vi.stubGlobal("fetch", fetcher);
-    const blob = await loadCatalogPdf("catalog-1", "https://example.com/storage/v1/object/sign/catalogs/files/new.pdf?token=two");
+    const blob = await loadCatalogPdf(
+      "catalog-1",
+      "https://example.com/storage/v1/object/sign/catalogs/files/new.pdf?token=two",
+    );
     expect(await text(blob)).toBe("old-pdf");
     expect(fetcher).not.toHaveBeenCalled();
   });

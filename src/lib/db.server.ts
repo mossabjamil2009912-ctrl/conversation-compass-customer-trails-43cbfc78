@@ -34,7 +34,10 @@ function createAdminClient() {
   const key = process.env["SUPABASE_SERVICE_ROLE_KEY"] || process.env["ACTES_DB_SECRET_KEY"];
 
   if (!url || !key) {
-    const missing = [...(!url ? ["SUPABASE_URL"] : []), ...(!key ? ["SUPABASE_SERVICE_ROLE_KEY"] : [])];
+    const missing = [
+      ...(!url ? ["SUPABASE_URL"] : []),
+      ...(!key ? ["SUPABASE_SERVICE_ROLE_KEY"] : []),
+    ];
     const message = `Missing data access setting(s): ${missing.join(", ")}`;
     console.error(`[db] ${message}`);
     throw new Error(message);

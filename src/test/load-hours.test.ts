@@ -1,5 +1,10 @@
 import { describe, it, expect } from "vitest";
-import { dailyFromInput, hourlyProfile, nightPctFromHours, operatingHoursCount } from "@/lib/load-hours";
+import {
+  dailyFromInput,
+  hourlyProfile,
+  nightPctFromHours,
+  operatingHoursCount,
+} from "@/lib/load-hours";
 import { dailyNeed } from "@/components/QuoteBuilder";
 import { F } from "@/lib/formulas";
 import { simulate, SANAA_SITE } from "@/lib/pvsyst-calc";
@@ -12,7 +17,10 @@ describe("commercial operating hours & consumption units", () => {
   });
 
   it("two shifts 8–14 and 18–23 → 11 operating hours, 5 night hours", () => {
-    const p = [{ from: 8, to: 14 }, { from: 18, to: 23 }];
+    const p = [
+      { from: 8, to: 14 },
+      { from: 18, to: 23 },
+    ];
     expect(operatingHoursCount(p)).toBe(11);
     expect(nightPctFromHours(p)).toBeCloseTo((5 / 11) * 100, 4);
   });
@@ -41,7 +49,10 @@ describe("commercial operating hours & consumption units", () => {
     expect(loads![8]).toBe(120);
     expect(loads![21]).toBe(120);
     expect(loads![22]).toBe(0);
-    const sim = simulate({ kw: 125, invCount: 3, three: true, panels: 731, batKwh: 864, loads }, SANAA_SITE);
+    const sim = simulate(
+      { kw: 125, invCount: 3, three: true, panels: 731, batKwh: 864, loads },
+      SANAA_SITE,
+    );
     expect(sim.hourly).not.toBeNull();
     expect(sim.loadDay).toBe(1680);
     expect(sim.loadPeak).toBe(120);
@@ -50,7 +61,10 @@ describe("commercial operating hours & consumption units", () => {
 describe("per-period loads", () => {
   it("8–14 at 40 kW and 18–23 at 10 kW → 290 kWh/day", async () => {
     const { dailyFromPeriodLoads, nightPctFromLoads } = await import("@/lib/load-hours");
-    const p = [{ from: 8, to: 14, kw: 40 }, { from: 18, to: 23, kw: 10 }];
+    const p = [
+      { from: 8, to: 14, kw: 40 },
+      { from: 18, to: 23, kw: 10 },
+    ];
     expect(dailyFromPeriodLoads(p)).toBe(290);
     expect(nightPctFromLoads(p)).toBeCloseTo((50 / 290) * 100, 4);
     const loads = hourlyProfile(p, 290)!;

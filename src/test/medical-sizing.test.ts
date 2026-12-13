@@ -19,7 +19,10 @@ describe("medical imaging sizing", () => {
     const f = mergeFormulas({ medical: { devices: { mri15: { peak: 100 } } } });
     expect(f.medical.devices.mri15.peak).toBe(100);
     expect(f.medical.devices.mri15.standby).toBe(DEFAULT_MEDICAL.devices.mri15.standby);
-    expect(sizeMedical({ counts: { mri15: 1 }, extraKw: 0, outageHours: 0, goal: "full" }, f.medical).peakKw).toBe(100);
+    expect(
+      sizeMedical({ counts: { mri15: 1 }, extraKw: 0, outageHours: 0, goal: "full" }, f.medical)
+        .peakKw,
+    ).toBe(100);
     expect(mergeMedical({ safety: -1 }).safety).toBe(1.25);
   });
 });

@@ -21,13 +21,21 @@ async function pageText(buf: ArrayBuffer) {
 function chunks(id: string, pages: { page: number; content: string }[]) {
   const rows: { catalog_id: string; page: number; content: string }[] = [];
   for (const p of pages) {
-    const t = p.content.replace(/\s+/g, " ").replace(/\u0000/g, "").trim();
-    for (let i = 0; i < t.length; i += 1200) rows.push({ catalog_id: id, page: p.page, content: t.slice(Math.max(0, i - 150), i + 1200) });
+    const t = p.content.replace(/\s+/g, " ").replaceAll(String.fromCharCode(0), "").trim();
+    for (let i = 0; i < t.length; i += 1200)
+      rows.push({ catalog_id: id, page: p.page, content: t.slice(Math.max(0, i - 150), i + 1200) });
   }
   return rows;
 }
 
-export type SyncResult = { remote: number; imported: string[]; updated: string[]; linked: string[]; skipped: string[]; failed: string[] };
+export type SyncResult = {
+  remote: number;
+  imported: string[];
+  updated: string[];
+  linked: string[];
+  skipped: string[];
+  failed: string[];
+};
 
 export async function syncRemoteCatalogs(max = 2): Promise<SyncResult> {
   const { supabaseAdmin: db } = await import("@/lib/db.server");
@@ -39,8 +47,20 @@ export async function syncRemoteCatalogs(max = 2): Promise<SyncResult> {
   ]);
   const skipped = new Map((skips ?? []).map((s) => [s.source_id, s.source_rev]));
   const byId = new Map(list.catalogs.map((c) => [c.id, c]));
-  const plan = planSync(list.catalogs.map((c) => ({ id: c.id, rev: revOf(c) })), local ?? [], skipped, max);
-  const res: SyncResult = { remote: list.catalogs.length, imported: [], updated: [], linked: [], skipped: [], failed: [] };
+  const plan = planSync(
+    list.catalogs.map((c) => ({ id: c.id, rev: revOf(c) })),
+    local ?? [],
+    skipped,
+    max,
+  );
+  const res: SyncResult = {
+    remote: list.catalogs.length,
+    imported: [],
+    updated: [],
+    linked: [],
+    skipped: [],
+    failed: [],
+  };
   const catNames = new Map((cats ?? []).map((c) => [c.name, c.id]));
   const remoteCat = new Map(list.categories.map((c) => [c.id, c.name]));
 
@@ -71,47 +91,71 @@ export async function syncRemoteCatalogs(max = 2): Promise<SyncResult> {
         if (same && !same.source_id) {
           await db.from("catalogs").update({ source_id: c.id, source_rev: rev }).eq("id", same.id);
           same.source_id = c.id;
-          res.linked.push(c.title); continue;
+          res.linked.push(c.title);
+          continue;
         }
         if (same) {
-          await db.from("catalog_sync_skips").upsert({ source_id: c.id, source_rev: rev, reason: `duplicate of ${same.id}` });
-          res.skipped.push(c.title); continue;
+          await db
+            .from("catalog_sync_skips")
+            .upsert({ source_id: c.id, source_rev: rev, reason: `duplicate of ${same.id}` });
+          res.skipped.push(c.title);
+          continue;
         }
       }
 
       const id = a.localId ?? crypto.randomUUID();
       const stamp = Date.now().toString().slice(-8);
       const filePath = `files/${id}-${stamp}.pdf`;
-      const up = await db.storage.from(BUCKET).upload(filePath, buf, { contentType: "application/pdf", upsert: true });
+      const up = await db.storage
+        .from(BUCKET)
+        .upload(filePath, buf, { contentType: "application/pdf", upsert: true });
       if (up.error) throw new Error(up.error.message);
       let coverPath: string | null = null;
       if (c.cover_url) {
         const cr = await fetch(absolute(c.cover_url));
         if (cr.ok) {
           coverPath = `covers/${id}-${stamp}.jpg`;
-          const cu = await db.storage.from(BUCKET).upload(coverPath, await cr.arrayBuffer(), { contentType: cr.headers.get("content-type") ?? "image/jpeg", upsert: true });
+          const cu = await db.storage.from(BUCKET).upload(coverPath, await cr.arrayBuffer(), {
+            contentType: cr.headers.get("content-type") ?? "image/jpeg",
+            upsert: true,
+          });
           if (cu.error) coverPath = null;
         }
       }
       const { totalPages, pages } = await pageText(buf);
       const rows = chunks(id, pages);
       const fields = {
-        title: c.title, description: c.description ?? "", keywords: c.keywords ?? "", category_id: await categoryId(c),
-        language: c.language === "ar" ? "ar" : "en", file_path: filePath, cover_path: coverPath,
-        page_count: totalPages || c.page_count, source_id: c.id, source_rev: rev, file_sha256: hash,
+        title: c.title,
+        description: c.description ?? "",
+        keywords: c.keywords ?? "",
+        category_id: await categoryId(c),
+        language: c.language === "ar" ? "ar" : "en",
+        file_path: filePath,
+        cover_path: coverPath,
+        page_count: totalPages || c.page_count,
+        source_id: c.id,
+        source_rev: rev,
+        file_sha256: hash,
       };
       if (a.kind === "update" && a.localId) {
-        const { data: old } = await db.from("catalogs").select("file_path,cover_path").eq("id", a.localId).maybeSingle();
+        const { data: old } = await db
+          .from("catalogs")
+          .select("file_path,cover_path")
+          .eq("id", a.localId)
+          .maybeSingle();
         const { error } = await db.from("catalogs").update(fields).eq("id", a.localId);
         if (error) throw new Error(error.message);
         await db.from("catalog_chunks").delete().eq("catalog_id", a.localId);
-        const stale = [old?.file_path, old?.cover_path].filter((p): p is string => !!p && p !== filePath && p !== coverPath);
+        const stale = [old?.file_path, old?.cover_path].filter(
+          (p): p is string => !!p && p !== filePath && p !== coverPath,
+        );
         if (stale.length) await db.storage.from(BUCKET).remove(stale);
       } else {
         const { error } = await db.from("catalogs").insert({ id, ...fields });
         if (error) throw new Error(error.message);
       }
-      for (let i = 0; i < rows.length; i += 300) await db.from("catalog_chunks").insert(rows.slice(i, i + 300));
+      for (let i = 0; i < rows.length; i += 300)
+        await db.from("catalog_chunks").insert(rows.slice(i, i + 300));
       const { buildProfile } = await import("@/lib/catalog-assistant.server");
       await buildProfile(id);
       (a.kind === "update" ? res.updated : res.imported).push(c.title);

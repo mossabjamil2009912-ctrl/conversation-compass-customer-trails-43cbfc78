@@ -15,6 +15,8 @@ export function createQuoteAutosaver<T>() {
         throw error;
       }
     },
-    reset() { saves.clear(); },
+    reset() {
+      saves.clear();
+    },
   };
 }

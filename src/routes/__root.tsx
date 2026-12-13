@@ -50,13 +50,23 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => { void markAppReady(); }, []);
+  useEffect(() => {
+    void markAppReady();
+  }, []);
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
     // Stale page chunk after an update: reload once to fetch the current build.
-    if (/dynamically imported module|Importing a module script failed/i.test(String((error as Error | undefined)?.message)) && navigator.onLine) {
+    if (
+      /dynamically imported module|Importing a module script failed/i.test(
+        String((error as Error | undefined)?.message),
+      ) &&
+      navigator.onLine
+    ) {
       const last = Number(sessionStorage.getItem("actes-chunk-reload") ?? 0);
-      if (Date.now() - last > 30_000) { sessionStorage.setItem("actes-chunk-reload", String(Date.now())); window.location.reload(); }
+      if (Date.now() - last > 30_000) {
+        sessionStorage.setItem("actes-chunk-reload", String(Date.now()));
+        window.location.reload();
+      }
     }
   }, [error]);
 
@@ -95,10 +105,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" },
+      {
+        name: "viewport",
+        content: "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no",
+      },
       { name: "theme-color", content: "#1f1f21" },
       { title: "ACTES — إدارة العملاء والمبيعات" },
-      { name: "description", content: "منصة ACTES لإدارة العملاء والمبيعات: المحادثات، عروض الأسعار، الطلبات والمتابعة." },
+      {
+        name: "description",
+        content: "منصة ACTES لإدارة العملاء والمبيعات: المحادثات، عروض الأسعار، الطلبات والمتابعة.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
@@ -109,7 +125,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,
@@ -146,8 +165,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 const persister = createAsyncStoragePersister({
   storage: {
-    getItem: (k) => isEmbeddedOrBypassed() ? Promise.resolve(null) : idbGet(k),
-    setItem: (k, v) => isEmbeddedOrBypassed() ? Promise.resolve() : idbSet(k, v),
+    getItem: (k) => (isEmbeddedOrBypassed() ? Promise.resolve(null) : idbGet(k)),
+    setItem: (k, v) => (isEmbeddedOrBypassed() ? Promise.resolve() : idbSet(k, v)),
     removeItem: (k) => idbDel(k),
   },
   key: "actes-crm-cache",
@@ -156,8 +175,10 @@ const persister = createAsyncStoragePersister({
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const isPortal = useRouterState({ select: state => state.location.pathname.startsWith("/station/") });
-  const isNoc = useRouterState({ select: state => state.location.pathname === "/noc" });
+  const isPortal = useRouterState({
+    select: (state) => state.location.pathname.startsWith("/station/"),
+  });
+  const isNoc = useRouterState({ select: (state) => state.location.pathname === "/noc" });
   useEffect(() => {
     if (isPortal) return;
     void registerOfflineWorker();
@@ -197,7 +218,23 @@ function RootComponent() {
   }, [queryClient, isPortal]);
 
   return (
-    <PersistQueryClientProvider client={queryClient} persistOptions={{ persister, maxAge: 30 * 24 * 60 * 60_000, buster: __APP_VERSION__, dehydrateOptions: { shouldDehydrateQuery: query => query.state.status === "success" && !query.meta?.["private"] && !query.queryKey.some(key => typeof key === "string" && (key.startsWith("portal:") || key === "station-portal")) } }}>
+    <PersistQueryClientProvider
+      client={queryClient}
+      persistOptions={{
+        persister,
+        maxAge: 30 * 24 * 60 * 60_000,
+        buster: __APP_VERSION__,
+        dehydrateOptions: {
+          shouldDehydrateQuery: (query) =>
+            query.state.status === "success" &&
+            !query.meta?.["private"] &&
+            !query.queryKey.some(
+              (key) =>
+                typeof key === "string" && (key.startsWith("portal:") || key === "station-portal"),
+            ),
+        },
+      }}
+    >
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       {!isPortal && !isNoc && <AssistantBubble />}

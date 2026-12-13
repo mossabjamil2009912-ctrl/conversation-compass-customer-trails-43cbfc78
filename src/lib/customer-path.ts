@@ -10,17 +10,29 @@ const HUB_KEY = "actes_open_hub";
 
 /** Called when the paths hub opens the customer path. */
 export function markCustomerPathFromApp(): void {
-  try { sessionStorage.setItem(ENTRY_KEY, "app"); } catch { /* storage unavailable */ }
+  try {
+    sessionStorage.setItem(ENTRY_KEY, "app");
+  } catch {
+    /* storage unavailable */
+  }
 }
 
 /** True when this /customer page was opened from inside the app. */
 export function customerPathFromApp(): boolean {
-  try { return sessionStorage.getItem(ENTRY_KEY) === "app"; } catch { return false; }
+  try {
+    return sessionStorage.getItem(ENTRY_KEY) === "app";
+  } catch {
+    return false;
+  }
 }
 
 /** Ask the app to reopen «إدارة المسارات» the next time the root screen mounts. */
 export function requestPathsHub(): void {
-  try { sessionStorage.setItem(HUB_KEY, "1"); } catch { /* storage unavailable */ }
+  try {
+    sessionStorage.setItem(HUB_KEY, "1");
+  } catch {
+    /* storage unavailable */
+  }
 }
 
 /** True once, then the request is forgotten. */
@@ -29,5 +41,7 @@ export function takePathsHubRequest(): boolean {
     const wanted = sessionStorage.getItem(HUB_KEY) === "1";
     if (wanted) sessionStorage.removeItem(HUB_KEY);
     return wanted;
-  } catch { return false; }
+  } catch {
+    return false;
+  }
 }

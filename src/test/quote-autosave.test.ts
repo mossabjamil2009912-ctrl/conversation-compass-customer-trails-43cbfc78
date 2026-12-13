@@ -5,7 +5,10 @@ describe("team quote automatic saving", () => {
   it("saves team results automatically and returns the stored quote number", async () => {
     const autosave = createQuoteAutosaver<{ id: string; quote_no: string }>();
     const save = vi.fn(async () => ({ id: "quote-1", quote_no: "ACTES-Q-123" }));
-    expect(await autosave.ensure(true, "system-1", save)).toEqual({ id: "quote-1", quote_no: "ACTES-Q-123" });
+    expect(await autosave.ensure(true, "system-1", save)).toEqual({
+      id: "quote-1",
+      quote_no: "ACTES-Q-123",
+    });
     expect(save).toHaveBeenCalledTimes(1);
   });
   it("does not duplicate a quote when reopened or requested concurrently", async () => {
@@ -23,7 +26,10 @@ describe("team quote automatic saving", () => {
   });
   it("retries failed saves instead of treating them as saved", async () => {
     const autosave = createQuoteAutosaver<string>();
-    const save = vi.fn<() => Promise<string>>().mockRejectedValueOnce(new Error("offline")).mockResolvedValue("quote-1");
+    const save = vi
+      .fn<() => Promise<string>>()
+      .mockRejectedValueOnce(new Error("offline"))
+      .mockResolvedValue("quote-1");
     await expect(autosave.ensure(true, "same", save)).rejects.toThrow("offline");
     expect(await autosave.ensure(true, "same", save)).toBe("quote-1");
     expect(save).toHaveBeenCalledTimes(2);

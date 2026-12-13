@@ -12,9 +12,12 @@ export function isEmbeddedOrBypassed(): boolean {
 function isPreviewHost(hostname: string): boolean {
   const h = hostname.toLowerCase();
   if (
-    h === "lovableproject.com" || h.endsWith(".lovableproject.com") ||
-    h === "lovableproject-dev.com" || h.endsWith(".lovableproject-dev.com") ||
-    h === "beta.lovable.dev" || h.endsWith(".beta.lovable.dev")
+    h === "lovableproject.com" ||
+    h.endsWith(".lovableproject.com") ||
+    h === "lovableproject-dev.com" ||
+    h.endsWith(".lovableproject-dev.com") ||
+    h === "beta.lovable.dev" ||
+    h.endsWith(".beta.lovable.dev")
   ) {
     return true;
   }

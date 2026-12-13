@@ -2,11 +2,9 @@
 
 https://github.com/mossabjamil2009912-ctrl/conversation-compass-customer-trails-c7de9468
 
+استيرد المشروع
 
-
-استيرد المشروع 
-
-وساعدني في ربط github 
+وساعدني في ربط github
 
 N8n
 

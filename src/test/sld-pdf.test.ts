@@ -22,7 +22,11 @@ function pdfText(bin: Uint8Array): string {
     let start = s + 6;
     if (buf[start] === 0x0d) start++;
     if (buf[start] === 0x0a) start++;
-    try { out += inflateSync(buf.subarray(start, e)).toString("latin1"); } catch { /* not flate */ }
+    try {
+      out += inflateSync(buf.subarray(start, e)).toString("latin1");
+    } catch {
+      /* not flate */
+    }
     idx = e + 9;
   }
   return out;
@@ -40,7 +44,9 @@ describe("buildSld display options", () => {
     const lp = landscape.getPage(0);
     expect(lp.getWidth()).toBeGreaterThan(lp.getHeight());
 
-    const portrait = await PDFDocument.load(await buildSld("Test", SPEC, new Date("2026-01-01"), {}, { orientation: "portrait" }));
+    const portrait = await PDFDocument.load(
+      await buildSld("Test", SPEC, new Date("2026-01-01"), {}, { orientation: "portrait" }),
+    );
     const pp = portrait.getPage(0);
     expect(pp.getHeight()).toBeGreaterThan(pp.getWidth());
     expect(pp.getWidth()).toBe(lp.getHeight());

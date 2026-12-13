@@ -39,7 +39,9 @@ function makeMockWindow(initialHref = "https://app.example/acts") {
 
   return {
     win,
-    setHref: (next: string) => { href = next; },
+    setHref: (next: string) => {
+      href = next;
+    },
     pressBack: () => win.history.go(-1),
     historyIndex: () => index,
     historyLength: () => entries.length,

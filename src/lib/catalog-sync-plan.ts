@@ -13,7 +13,10 @@ export function planSync(
   for (const r of remote) {
     if (out.length >= max) break;
     const l = bySource.get(r.id);
-    if (l) { if (l.source_rev !== r.rev) out.push({ kind: "update", sourceId: r.id, localId: l.id }); continue; }
+    if (l) {
+      if (l.source_rev !== r.rev) out.push({ kind: "update", sourceId: r.id, localId: l.id });
+      continue;
+    }
     if (skipped.has(r.id) && skipped.get(r.id) === r.rev) continue;
     out.push({ kind: "import", sourceId: r.id });
   }

@@ -1,5 +1,9 @@
 /** A support reply alerts the customer only when it is new and they are not looking at the chat. */
-export function shouldNotify(m: { direction: string; created_at: string } | null | undefined, lastSeen: string | null, chatOpen: boolean): boolean {
+export function shouldNotify(
+  m: { direction: string; created_at: string } | null | undefined,
+  lastSeen: string | null,
+  chatOpen: boolean,
+): boolean {
   if (!m || chatOpen || m.direction === "customer") return false;
   return !lastSeen || m.created_at > lastSeen;
 }

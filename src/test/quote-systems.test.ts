@@ -4,7 +4,13 @@ import { SYS_PICK, isSoon, soonNotice } from "@/lib/quote-systems";
 describe("systems offered on the quote screen", () => {
   it("lists the five systems vertically in the owner's order and labels", () => {
     expect(SYS_PICK.map((s) => s.k)).toEqual(["res", "com", "ind", "agr", "med"]);
-    expect(SYS_PICK.map((s) => s.label)).toEqual(["النظام السكني", "النظام التجاري", "النظام الصناعي", "النظام الزراعي", "النظام الصحي"]);
+    expect(SYS_PICK.map((s) => s.label)).toEqual([
+      "النظام السكني",
+      "النظام التجاري",
+      "النظام الصناعي",
+      "النظام الزراعي",
+      "النظام الصحي",
+    ]);
   });
 
   it("keeps the residential and commercial systems live", () => {

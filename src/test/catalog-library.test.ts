@@ -6,12 +6,14 @@ import catalogs from "../../data/backup/catalogs.json";
 describe("restored product library", () => {
   it("provides a local file for every imported catalog", () => {
     expect(catalogs.length).toBe(64);
-    for (const catalog of catalogs) expect(libraryEntry(catalog.id)?.file_url).toMatch(/^\/__l5e\/assets-v1\//);
+    for (const catalog of catalogs)
+      expect(libraryEntry(catalog.id)?.file_url).toMatch(/^\/__l5e\/assets-v1\//);
   });
   it("returns a Deye 50 datasheet with a real file", () => {
     const result = pickCatalog(libraryEntries, "deye", 50);
     expect(result.kind).toBe("one");
-    if (result.kind === "one") expect(libraryEntry(result.cat.id)?.file_url).toMatch(/^\/__l5e\/assets-v1\//);
+    if (result.kind === "one")
+      expect(libraryEntry(result.cat.id)?.file_url).toMatch(/^\/__l5e\/assets-v1\//);
   });
   it("finds the official Solis 5–8 installation video", () => {
     const result = pickCatalog(libraryEntries, "solis", 5, "video");

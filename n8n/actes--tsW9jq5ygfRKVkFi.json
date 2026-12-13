@@ -15,10 +15,7 @@
       "webhookId": "4b127154-2f54-4e72-a796-bfdc90d80d3e",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
-      "position": [
-        0,
-        0
-      ],
+      "position": [0, 0],
       "parameters": {
         "httpMethod": "POST",
         "path": "actes-send",
@@ -30,10 +27,7 @@
       "name": "Check Secret",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [
-        220,
-        0
-      ],
+      "position": [220, 0],
       "parameters": {
         "jsCode": "const h = $input.first().json.headers || {};\nconst b = $input.first().json.body || {};\nconst validSecrets = [$env.BOT_INGEST_SECRET];\nif (!validSecrets.includes(h['x-bot-secret'])) throw new Error('unauthorized');\nconst to = String(b.phone||\"\").replace(/\\D/g,\"\");\nconst text = String(b.text||\"\").slice(0,4000);\nconst link = String(b.media_url||\"\");\nconst mt = String(b.media_type||\"\");\nif (!to || (!text && !link)) throw new Error('bad input');\nlet payload = { messaging_product: \"whatsapp\", recipient_type: \"individual\", to };\nif (link) {\n  const cap = text ? { caption: text.slice(0,1024) } : {};\n  if (mt === 'image') payload = { ...payload, type: 'image', image: { link, ...cap } };\n  else if (mt === 'video') payload = { ...payload, type: 'video', video: { link, ...cap } };\n  else if (mt === 'audio') payload = { ...payload, type: 'audio', audio: { link } };\n  else payload = { ...payload, type: 'document', document: { link, filename: String(b.file_name||'file'), ...cap } };\n} else payload = { ...payload, type: \"text\", text: { body: text } };\nreturn [{ json: { to, text, payload } }];"
       }
@@ -43,10 +37,7 @@
       "name": "Send WhatsApp",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [
-        440,
-        0
-      ],
+      "position": [440, 0],
       "parameters": {
         "authentication": "predefinedCredentialType",
         "headerParameters": {

@@ -11,7 +11,10 @@ const quoteUserTransport = createMiddleware({ type: "function" })
     if (process.env["QUOTE_SESSION_SECRET"]) {
       const { sealQuoteUserSession } = await import("./lib/quote-access.server");
       const { setResponseHeader } = await import("@tanstack/react-start/server");
-      setResponseHeader(QUOTE_SESSION_HEADER, await sealQuoteUserSession(process.env["QUOTE_SESSION_SECRET"]));
+      setResponseHeader(
+        QUOTE_SESSION_HEADER,
+        await sealQuoteUserSession(process.env["QUOTE_SESSION_SECRET"]),
+      );
     }
     return result;
   });

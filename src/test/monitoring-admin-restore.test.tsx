@@ -8,16 +8,28 @@ vi.mock("@/lib/quote-access.functions", () => ({ loginAccess: api.login }));
 vi.mock("@/components/FrontendRedirect", () => ({ FrontendRedirect: () => null }));
 vi.mock("@/components/UserLoginForm", () => ({ UserLoginForm: () => null }));
 vi.mock("@/lib/use-back-layer", () => ({ useBackLayer: () => {} }));
-vi.mock("@/components/monitoring/MonitoringAdmin", () => ({ MonitoringAdmin: (props: unknown) => { api.monitoring(props); return null; } }));
-beforeEach(() => { localStorage.clear(); vi.clearAllMocks(); });
+vi.mock("@/components/monitoring/MonitoringAdmin", () => ({
+  MonitoringAdmin: (props: unknown) => {
+    api.monitoring(props);
+    return null;
+  },
+}));
+beforeEach(() => {
+  localStorage.clear();
+  vi.clearAllMocks();
+});
 afterEach(cleanup);
 it("restores full administrator monitoring only after the server validates the saved credential", async () => {
   localStorage.setItem("actes_pw", "test-staff-credential");
   api.login.mockResolvedValue({ mode: "admin" });
   render(<AccessLogin onOk={() => {}} />);
   fireEvent.click(screen.getByRole("button", { name: "متابعة محطات العملاء" }));
-  await waitFor(() => expect(api.monitoring).toHaveBeenCalledWith({ pw: "test-staff-credential", readOnly: false }));
-  expect(api.login).toHaveBeenCalledWith({ data: { mode: "admin", password: "test-staff-credential" } });
+  await waitFor(() =>
+    expect(api.monitoring).toHaveBeenCalledWith({ pw: "test-staff-credential", readOnly: false }),
+  );
+  expect(api.login).toHaveBeenCalledWith({
+    data: { mode: "admin", password: "test-staff-credential" },
+  });
 });
 it("keeps a device without credentials in public read-only mode without asking for a password", async () => {
   render(<AccessLogin onOk={() => {}} />);

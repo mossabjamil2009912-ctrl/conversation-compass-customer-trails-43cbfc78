@@ -11,6 +11,9 @@ export const SUPPORT_PHONE_ERROR = "رقم غير صحيح: 9 أرقام تبد�
 export function supportDeviceId(): string {
   const k = "actes_support_device";
   let id = localStorage.getItem(k);
-  if (!id || !/^[a-f0-9-]{32,40}$/.test(id)) { id = crypto.randomUUID(); localStorage.setItem(k, id); }
+  if (!id || !/^[a-f0-9-]{32,40}$/.test(id)) {
+    id = crypto.randomUUID();
+    localStorage.setItem(k, id);
+  }
   return id;
 }

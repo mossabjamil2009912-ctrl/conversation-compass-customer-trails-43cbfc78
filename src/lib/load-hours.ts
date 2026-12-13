@@ -45,7 +45,11 @@ export function hourlyProfile(periods: HourPeriod[], dailyKwh: number): number[]
   if (total === 0) return null;
   if (periods.length > 0 && periods.every((p) => (p.kw ?? 0) > 0)) {
     const loads = Array<number>(24).fill(0);
-    periods.forEach((p) => activeHoursMask([p]).forEach((on, h) => { if (on) loads[h] = (loads[h] ?? 0) + (p.kw ?? 0); }));
+    periods.forEach((p) =>
+      activeHoursMask([p]).forEach((on, h) => {
+        if (on) loads[h] = (loads[h] ?? 0) + (p.kw ?? 0);
+      }),
+    );
     const sum = loads.reduce((a, b) => a + b, 0);
     return sum > 0 ? loads.map((v) => (v * dailyKwh) / sum) : null;
   }
@@ -54,7 +58,12 @@ export function hourlyProfile(periods: HourPeriod[], dailyKwh: number): number[]
 }
 
 /** Converts entered kWh/kW value into daily kWh according to selected unit. */
-export function dailyFromInput(unit: KwhUnit, value: number, hours: number, monthDays: number): number {
+export function dailyFromInput(
+  unit: KwhUnit,
+  value: number,
+  hours: number,
+  monthDays: number,
+): number {
   if (!(value > 0)) return 0;
   if (unit === "day") return value;
   if (unit === "hour") return hours > 0 ? value * hours : 0;
@@ -75,10 +84,15 @@ export function dailyFromPeriodLoads(periods: HourPeriod[]): number {
 
 /** Night share (0..100) weighted by each period's energy (kW × hours). */
 export function nightPctFromLoads(periods: HourPeriod[], sunrise = 6, sunset = 18): number {
-  let total = 0, night = 0;
+  let total = 0,
+    night = 0;
   for (const p of periods) {
     const kw = p.kw ?? 0;
-    activeHoursMask([p]).forEach((on, h) => { if (!on) return; total += kw; if (h < sunrise || h >= sunset) night += kw; });
+    activeHoursMask([p]).forEach((on, h) => {
+      if (!on) return;
+      total += kw;
+      if (h < sunrise || h >= sunset) night += kw;
+    });
   }
   return total > 0 ? (night / total) * 100 : nightPctFromHours(periods, sunrise, sunset);
 }
