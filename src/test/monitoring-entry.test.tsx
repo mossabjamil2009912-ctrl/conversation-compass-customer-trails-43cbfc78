@@ -78,7 +78,16 @@ it("orders station names alphabetically across brands, status lists and search r
       { id: "oz", customer_name: "متوقفة زيد", brand: "solis", last_seen_at: null },
       { id: "oa", customer_name: "متوقفة أحمد", brand: "deye", last_seen_at: null },
     ].map((s) => ({ ...s, customer_phone: "", station_id: s.id })),
-    latest: [],
+    latest: ["z", "b", "a"].map((id) => ({
+      system_id: id,
+      ts,
+      pv_kw: 2.5,
+      load_kw: 1.8,
+      grid_kw: null,
+      soc: 60,
+      battery_v: 48,
+      day_pv_kwh: 4,
+    })),
     days: [],
     alerts: [],
   });
@@ -176,7 +185,16 @@ it("main list shows only working stations; stopped and red ones live in their ow
       system("fault-third", null),
       system("orange-fourth", new Date().toISOString()),
     ],
-    latest: [],
+    latest: ["healthy-first", "orange-fourth"].map((id) => ({
+      system_id: id,
+      ts: new Date().toISOString(),
+      pv_kw: 3.2,
+      load_kw: 2.1,
+      grid_kw: null,
+      soc: 70,
+      battery_v: 48,
+      day_pv_kwh: 6,
+    })),
     days: [],
     alerts: [
       { id: "fault", system_id: "fault-third", kind: "fault", detail: "" },
@@ -260,11 +278,11 @@ it("reads updated measurements after closing a station", async () => {
         last_seen_at: new Date().toISOString(),
       },
     ],
-    latest: [{ system_id: "s", pv_kw, soc, day_pv_kwh: 0.1, ts: "2026-12-11T03:11:20.367Z" }],
+    latest: [{ system_id: "s", pv_kw, soc, day_pv_kwh: 0.1, ts: new Date().toISOString() }],
     days: [],
     alerts: [],
   });
-  api.public.mockResolvedValueOnce(data(0, 32)).mockResolvedValue(data(4.4, 29));
+  api.public.mockResolvedValueOnce(data(1.2, 32)).mockResolvedValue(data(4.4, 29));
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <QueryClientProvider client={client}>
@@ -305,7 +323,16 @@ it("All shows both brands immediately and switches between brands without a sepa
         station_id: "d",
       },
     ],
-    latest: [],
+    latest: ["s", "d"].map((id) => ({
+      system_id: id,
+      ts,
+      pv_kw: 2.5,
+      load_kw: 1.8,
+      grid_kw: null,
+      soc: 60,
+      battery_v: 48,
+      day_pv_kwh: 4,
+    })),
     days: [],
     alerts: [],
   });

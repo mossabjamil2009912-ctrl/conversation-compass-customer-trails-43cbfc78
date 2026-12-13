@@ -66,7 +66,10 @@ function Portal() {
   const { token } = Route.useParams();
   const { data: station } = useSuspenseQuery(options(token));
   return (
-    <main dir="rtl" className="station-screen min-h-screen bg-background px-4 py-6 text-foreground lg:px-8">
+    <main
+      dir="rtl"
+      className="station-screen min-h-screen bg-background px-4 py-6 text-foreground lg:px-8"
+    >
       <div className="mx-auto grid w-full max-w-2xl gap-5 lg:max-w-none">
         <header className="flex items-center justify-between gap-3 rounded-2xl border border-primary/20 bg-card p-5">
           <div className="min-w-0">

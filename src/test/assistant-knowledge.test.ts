@@ -80,7 +80,7 @@ vi.mock("@/lib/db.server", () => ({
                   : table === "system_readings"
                     ? {
                         ts: new Date(
-                          Date.now() - (state.stale ? 7 * 3600000 : 60000),
+                          Date.now() - (state.stale ? 25 * 3600000 : 60000),
                         ).toISOString(),
                         pv_kw: state.empty ? null : 0,
                         load_kw: state.empty ? null : 21.1,
@@ -244,7 +244,7 @@ describe("complete saved station summaries", () => {
     state.stale = true;
     const text = await assistantKnowledge(admin, "المحطات");
     expect(text).toContain('"fresh":false');
-    expect(text).toContain('"ageMinutes":420');
+    expect(text).toMatch(/"ageMinutes":15\d\d/);
   });
   it("does not turn a failed saved-data request into a stopped station", async () => {
     state.station = true;

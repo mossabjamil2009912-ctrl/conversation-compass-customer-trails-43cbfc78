@@ -139,7 +139,7 @@ export function AccessLogin({
   };
   if (monitoring)
     return (
-      <main dir="rtl" className="min-h-screen bg-background">
+      <main dir="rtl" className="station-screen min-h-screen bg-background">
         <header className="flex items-center gap-3 border-b border-border p-3">
           <Button
             variant="ghost"

@@ -57,7 +57,7 @@ export function PathsHub({ pw, onBack }: { pw: string; onBack: () => void }) {
         </span>
       </header>
       {view === "monitoring" ? (
-        <div className="lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
+        <div className="station-screen lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
           <MonitoringAdmin pw={pw} />
         </div>
       ) : view === "customerQuotes" ? (

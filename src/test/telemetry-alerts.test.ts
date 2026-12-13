@@ -38,14 +38,14 @@ describe("monitoring alerts", () => {
       activeAlerts({ now: noon, lastSeen: noon, faults: ["F13"], days: [] }).has("fault"),
     ).toBe(true);
   });
-  it("flags offline after more than 6 daylight hours only", () => {
+  it("flags offline after more than 24 daylight hours only", () => {
     expect(
-      activeAlerts({ now: noon, lastSeen: "2026-12-10T02:30:00Z", faults: [], days: [] }).has(
+      activeAlerts({ now: noon, lastSeen: "2026-12-09T02:30:00Z", faults: [], days: [] }).has(
         "offline",
       ),
     ).toBe(true);
     expect(
-      activeAlerts({ now: noon, lastSeen: "2026-12-10T03:30:00Z", faults: [], days: [] }).has(
+      activeAlerts({ now: noon, lastSeen: "2026-12-09T09:30:00Z", faults: [], days: [] }).has(
         "offline",
       ),
     ).toBe(false);
