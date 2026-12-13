@@ -168,7 +168,7 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
     (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
       setForm({ ...form, [k]: e.target.value });
   return (
-    <div dir="rtl" className="mx-auto grid w-full max-w-2xl gap-3 p-3 lg:max-w-none">
+    <div dir="rtl" className="station-screen mx-auto grid w-full max-w-2xl gap-3 p-3 lg:max-w-none">
       <div role="group" aria-label="الماركة" className="grid grid-cols-3 gap-2">
         <Button
           variant="outline"
@@ -432,7 +432,7 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
         </div>
       )}
       {sel && d && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-background p-4 lg:p-6">
+        <div className="station-screen fixed inset-0 z-50 overflow-y-auto bg-background p-4 lg:p-6">
           <StationDisplay>
             <div className="mx-auto grid max-w-2xl gap-3 lg:max-w-none">
               <div className="flex items-center justify-between gap-2">

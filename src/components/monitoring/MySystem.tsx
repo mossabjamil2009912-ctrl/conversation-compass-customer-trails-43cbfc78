@@ -21,7 +21,7 @@ export function MySystem({ onClose }: { onClose: () => void }) {
   const q = useMySystems(true);
   useBackLayer(true, onClose);
   return (
-    <div dir="rtl" className="fixed inset-0 z-50 overflow-y-auto bg-background p-4">
+    <div dir="rtl" className="station-screen fixed inset-0 z-50 overflow-y-auto bg-background p-4">
       <StationDisplay>
         <div className="mx-auto grid max-w-md gap-3 lg:max-w-none">
           <div className="flex items-center justify-between">
