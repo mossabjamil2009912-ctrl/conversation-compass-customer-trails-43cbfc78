@@ -1771,7 +1771,7 @@ body:has(.noc-screen) .app-watermark {
 }
 .noc-show-top {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.62fr) minmax(0, 1fr);
   gap: 1rem;
   align-items: stretch;
 }
@@ -2297,10 +2297,10 @@ body:has(.noc-tv) {
 }
 .noc-tv .noc-show-map {
   height: calc(min(100cqh, 30cqw) + 1.5cm);
-  width: calc(min(100cqh, 30cqw) * 4 / 3 + 6cm);
+  width: calc(min(100cqh, 30cqw) * 4 / 3 + 8cm);
   aspect-ratio: auto;
   max-width: none;
-  transform: translateY(-1cm);
+  transform: translate(1cm, -1cm);
 }
 .noc-tv .noc-show-map img {
   width: 100%;
