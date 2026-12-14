@@ -188,8 +188,7 @@ export function NocWallboard({
         <div className="noc-tv-brand">
           <img src={logo.url} width={150} height={88} alt="أكتس ACTES" fetchPriority="high" />
           <div>
-            <h1>شاشة المحطات</h1>
-            <span dir="ltr">ACTES NOC · National Operations Center</span>
+            <h1 className="sr-only">شاشة المحطات</h1>
           </div>
         </div>
         <div className="noc-tv-slogan">

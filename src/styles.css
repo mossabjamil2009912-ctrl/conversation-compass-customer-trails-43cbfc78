@@ -2187,3 +2187,6 @@ body:has(.noc-tv) { background: oklch(0.84 0.005 260); }
 
 /* The dot itself sits on the city coordinate; the label hangs beside it. */
 .noc-map-city { transform: translate(-0.35rem, -50%); }
+
+/* Larger ACTES logo in the wallboard header. */
+.noc-tv .noc-tv-brand img { width: 220px; }

@@ -153,9 +153,6 @@ export function NocShowcase({
               <strong>
                 <bdi>{total.toFixed(2)}</bdi> <small>MW</small>
               </strong>
-              <p>
-                {working.length} محطة تعمل الآن من {summary.rows.length}
-              </p>
               <em>طاقة مستدامة .. لحياة أفضل</em>
             </article>
             <div className="noc-show-map" aria-label="خريطة المدن">
