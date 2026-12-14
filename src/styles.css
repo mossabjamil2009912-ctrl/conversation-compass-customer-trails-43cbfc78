@@ -2050,6 +2050,10 @@ body:has(.noc-screen) .app-watermark {
 .noc-show-ticker.is-alert b {
   animation: noc-blink 1s steps(2) infinite;
 }
+/* Informational topics scroll with a charcoal label instead of the red alert one. */
+.noc-show-ticker.is-info b {
+  background: var(--actes-charcoal);
+}
 .noc-tv .noc-show-sound {
   flex-shrink: 0;
   display: flex;

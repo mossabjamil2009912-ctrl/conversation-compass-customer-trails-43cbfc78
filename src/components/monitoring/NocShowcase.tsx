@@ -1,6 +1,17 @@
 import { useEffect, useRef, useState } from "react";
-import { MapPin, ShieldCheck, Sun, TriangleAlert, Zap } from "lucide-react";
-import { nocWorkingPages, type nocSummary } from "@/lib/noc";
+import {
+  Activity,
+  LifeBuoy,
+  MapPin,
+  Package,
+  ShieldCheck,
+  Sparkles,
+  Sun,
+  TriangleAlert,
+  Wrench,
+  Zap,
+} from "lucide-react";
+import { NOC_AWARENESS, nocWorkingPages, type nocSummary, type NocTickerItem } from "@/lib/noc";
 import { PowerFlow } from "./station/PowerFlow";
 import mapImg from "@/assets/yemen_map_glow.webp.asset.json";
 import solarImg from "@/assets/solar_farm_sunset.webp.asset.json";
@@ -23,6 +34,15 @@ const CITY_POINTS: [string, number, number][] = [
   ["سيئون", 63, 41],
   ["المكلا", 64, 59],
 ];
+
+// Icon shown next to each ticker topic.
+const TICKER_ICONS = {
+  wrench: Wrench,
+  package: Package,
+  sparkles: Sparkles,
+  activity: Activity,
+  lifebuoy: LifeBuoy,
+} as const;
 
 function useCountUp(target: number) {
   const [value, setValue] = useState(target);
@@ -123,7 +143,6 @@ export function NocShowcase({
   onFocus: (id: string) => void;
 }) {
   const pages = nocWorkingPages(summary.rows);
-  const working = pages.flat();
   const [page, setPage] = useState(0);
   const current = pages.length ? page % pages.length : 0;
   useEffect(() => {
@@ -142,6 +161,28 @@ export function NocShowcase({
   // Only the stations shown right now light up their city; dots move as pages rotate.
   const activeCities = cards.map((s) => s.city ?? "");
   const critical = summary.critical;
+  // Faults scroll first, then the awareness messages about maintenance, products,
+  // features, monitoring and after-sales service.
+  const tickerItems: (NocTickerItem & { alert?: boolean })[] = [
+    ...critical.map((s) => ({
+      topic: "تنبيهات هامة",
+      icon: "wrench" as const,
+      text: `توقف ${s.name}${s.city ? ` · ${s.city}` : ""}`,
+      alert: true,
+    })),
+    ...NOC_AWARENESS,
+  ];
+  const [tick, setTick] = useState(0);
+  const item = tickerItems.length ? (tickerItems[tick % tickerItems.length] ?? null) : null;
+  // Longer messages get more time so the whole sentence scrolls past before the next one.
+  const seconds = item ? Math.max(9, Math.round(item.text.length / 11)) : 9;
+  const TickerIcon = item ? (item.alert ? TriangleAlert : TICKER_ICONS[item.icon]) : null;
+  useEffect(() => {
+    if (paused || !tickerItems.length) return;
+    const id = setTimeout(() => setTick((t) => t + 1), seconds * 1000);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [paused, tick, seconds]);
   return (
     <>
       <div className="noc-show-scroll">
@@ -260,20 +301,18 @@ export function NocShowcase({
               ))}
             </div>
           )}
-          <div className={`noc-show-ticker ${critical.length ? "is-alert" : ""}`} role="status">
-            <b>
-              <TriangleAlert size={22} /> تنبيهات هامة
-            </b>
-            <div>
-              <span>
-                {critical.length
-                  ? critical
-                      .map((s) => `توقف ${s.name}${s.city ? ` · ${s.city}` : ""}`)
-                      .join("   ◆   ")
-                  : `${working.length} محطة تعمل الآن   ◆   استقرار أداء المحطات   ◆   نحو مستقبل بالطاقة النظيفة`}
-              </span>
+          {item && TickerIcon && (
+            <div className={`noc-show-ticker ${item.alert ? "is-alert" : "is-info"}`} role="status">
+              <b>
+                <TickerIcon size={22} /> {item.topic}
+              </b>
+              <div>
+                <span key={tick} style={{ animationDuration: `${seconds}s` }}>
+                  {item.text}
+                </span>
+              </div>
             </div>
-          </div>
+          )}
         </section>
       </div>
     </>
