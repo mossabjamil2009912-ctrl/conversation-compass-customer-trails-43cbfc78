@@ -187,7 +187,7 @@ export function NocShowcase({
       </div>
       <div className="noc-show-cards" key={current}>
         {cards.map((s) => (
-          <article key={s.id} className="noc-glass noc-show-card">
+          <article key={s.id} className={`noc-glass noc-show-card station-${s.brand}`}>
             <header>
               <MapPin size={18} />
               <h3>{s.name}</h3>

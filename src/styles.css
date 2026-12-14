@@ -1929,6 +1929,25 @@ body:has(.noc-screen) .app-watermark {
   display: grid;
   gap: 0.5rem;
   grid-template-rows: auto 1fr auto;
+  border-color: var(--station-brand-line, var(--actes-line));
+  animation: noc-brand-glow 2.8s ease-in-out infinite;
+}
+/* Station frame breathes in its inverter brand color: Deye blue, Solis orange. */
+@keyframes noc-brand-glow {
+  0%,
+  100% {
+    border-color: var(--station-brand-line, var(--actes-line));
+    box-shadow:
+      0 0 10px color-mix(in oklch, var(--station-brand, var(--actes-red)) 35%, transparent),
+      inset 0 1px 0 oklch(1 0 0 / 0.06);
+  }
+  50% {
+    border-color: var(--station-brand, var(--actes-line));
+    box-shadow:
+      0 0 18px color-mix(in oklch, var(--station-brand, var(--actes-red)) 70%, transparent),
+      0 0 34px color-mix(in oklch, var(--station-brand, var(--actes-red)) 35%, transparent),
+      inset 0 1px 0 oklch(1 0 0 / 0.06);
+  }
 }
 .noc-show-card header {
   display: flex;
@@ -1954,8 +1973,13 @@ body:has(.noc-screen) .app-watermark {
   background: var(--background);
   color: var(--foreground);
 }
+/* The showcase cards show the flow diagram alone, without its heading or footnote. */
+.noc-show-flow .flow-heading,
+.noc-show-flow .flow-summary {
+  display: none;
+}
 .noc-show-flow .flow-scene {
-  height: 250px;
+  height: 300px;
   min-height: 0;
 }
 .noc-show-card footer {
@@ -2072,6 +2096,7 @@ body:has(.noc-screen) .app-watermark {
 }
 @media (prefers-reduced-motion: reduce) {
   .noc-map-city.is-active i,
+  .noc-show-card,
   .noc-show-cards,
   .noc-show-ticker span,
   .noc-show-ticker.is-alert b {
