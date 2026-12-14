@@ -2184,3 +2184,6 @@ body:has(.noc-screen) .app-watermark {
 .noc-tv { min-width: 1180px; }
 .noc-tv .noc-tv-brand img { background: none; box-shadow: none; padding: 0; mix-blend-mode: multiply; }
 body:has(.noc-tv) { background: oklch(0.84 0.005 260); }
+
+/* The dot itself sits on the city coordinate; the label hangs beside it. */
+.noc-map-city { transform: translate(-0.35rem, -50%); }

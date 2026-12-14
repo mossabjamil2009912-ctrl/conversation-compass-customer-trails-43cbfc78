@@ -10,17 +10,17 @@ type Row = Summary["rows"][number];
 
 // City positions as % of the generated Yemen map image.
 const CITY_POINTS: [string, number, number][] = [
-  ["صعدة", 20, 30],
-  ["حجة", 16, 41],
+  ["صعدة", 20, 33],
+  ["حجة", 17, 42],
   ["عمران", 22, 45],
   ["صنعاء", 23, 52],
-  ["الحديدة", 12, 54],
+  ["الحديدة", 15, 55],
   ["مأرب", 33, 46],
-  ["ذمار", 24, 59],
-  ["إب", 20, 65],
-  ["تعز", 17, 71],
-  ["عدن", 27, 77],
-  ["سيئون", 61, 36],
+  ["ذمار", 24, 60],
+  ["إب", 22, 66],
+  ["تعز", 19, 72],
+  ["عدن", 29, 76],
+  ["سيئون", 63, 41],
   ["المكلا", 64, 59],
 ];
 
@@ -162,6 +162,8 @@ export function NocShowcase({
               <img src={mapImg.url} alt="خريطة اليمن ومحطات أكتس" width={1472} height={1104} />
               {CITY_POINTS.map(([name, x, y]) => {
                 const active = activeCities.some((c) => c.includes(name));
+                // Only cities of the stations on screen are drawn.
+                if (!active) return null;
                 return (
                   <span
                     key={name}
