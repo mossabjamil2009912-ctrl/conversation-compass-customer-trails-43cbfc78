@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { MapPin, Music, Music2, ShieldCheck, Sun, TriangleAlert, Zap } from "lucide-react";
+import { MapPin, ShieldCheck, Sun, TriangleAlert, Zap } from "lucide-react";
 import { nocWorkingPages, type nocSummary } from "@/lib/noc";
 import { PowerFlow } from "./station/PowerFlow";
 import mapImg from "@/assets/yemen_map_glow.webp.asset.json";
@@ -88,6 +88,26 @@ function useAmbient() {
       setOn(false);
     }
   };
+  // Autoplay on entry; browsers that block sound start it on the first touch or key.
+  useEffect(() => {
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      void toggle().then(() => {
+        if (ctx.current?.state !== "running") started = false;
+      });
+    };
+    start();
+    const evs = ["pointerdown", "keydown", "touchstart"] as const;
+    const onUser = () => {
+      if (ctx.current?.state === "suspended") void ctx.current.resume();
+      else start();
+    };
+    evs.forEach((e) => window.addEventListener(e, onUser));
+    return () => evs.forEach((e) => window.removeEventListener(e, onUser));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return { on, toggle };
 }
 
@@ -253,15 +273,6 @@ export function NocShowcase({
                   : `${working.length} محطة تعمل الآن   ◆   استقرار أداء المحطات   ◆   نحو مستقبل بالطاقة النظيفة`}
               </span>
             </div>
-            <button
-              type="button"
-              className="noc-show-sound"
-              aria-pressed={ambient.on}
-              onClick={() => void ambient.toggle()}
-            >
-              {ambient.on ? <Music2 size={18} /> : <Music size={18} />}
-              {ambient.on ? "إيقاف النغمة" : "تشغيل النغمة"}
-            </button>
           </div>
         </section>
       </div>
