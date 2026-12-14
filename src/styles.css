@@ -1660,24 +1660,16 @@ body:has(.noc-screen) .app-watermark {
   --actes-red: oklch(0.6 0.23 27);
   --actes-red-glow: color-mix(in oklch, var(--actes-red) 55%, transparent);
   --actes-charcoal: oklch(0.2 0.006 260);
-  --actes-panel: oklch(0.25 0.008 260 / 0.78);
+  --actes-panel: oklch(0.24 0.008 260 / 0.94);
   --actes-line: color-mix(in oklch, var(--actes-red) 45%, oklch(0.4 0.01 260));
   --actes-ink: oklch(0.98 0 0);
   --actes-soft: oklch(0.78 0.01 260);
+  --actes-silver: oklch(0.84 0.005 260);
   min-height: 100dvh;
   color: var(--actes-ink);
   background:
-    radial-gradient(
-      ellipse at 30% 40%,
-      color-mix(in oklch, var(--actes-red) 16%, transparent),
-      transparent 55%
-    ),
-    radial-gradient(
-      ellipse at 80% 90%,
-      color-mix(in oklch, var(--actes-red) 10%, transparent),
-      transparent 50%
-    ),
-    var(--actes-charcoal);
+    radial-gradient(ellipse at 25% 15%, oklch(0.96 0.003 260 / 0.9), transparent 55%),
+    linear-gradient(135deg, oklch(0.9 0.004 260), var(--actes-silver) 45%, oklch(0.76 0.006 260));
   padding: 1rem 1.25rem;
   display: flex;
   flex-direction: column;
