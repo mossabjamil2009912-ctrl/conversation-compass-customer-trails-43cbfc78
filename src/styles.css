@@ -2296,8 +2296,8 @@ body:has(.noc-tv) {
   container-type: size;
 }
 .noc-tv .noc-show-map {
-  height: min(100cqh, 30cqw);
-  width: calc(min(100cqh, 30cqw) * 4 / 3 + 3cm);
+  height: calc(min(100cqh, 30cqw) + 1.5cm);
+  width: calc(min(100cqh, 30cqw) * 4 / 3 + 6cm);
   aspect-ratio: auto;
   max-width: none;
   transform: translateY(-1cm);
