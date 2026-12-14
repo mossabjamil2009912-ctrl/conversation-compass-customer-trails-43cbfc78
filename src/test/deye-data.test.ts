@@ -8,7 +8,8 @@ import {
   deyeHistoryChart,
 } from "@/lib/telemetry/deye-data";
 it("maps measured Deye discharge and grid import to shared flow directions", () => {
-  expect(deyeFlow({ batteryPower: 6450, wirePower: -2200 })).toEqual({
+  // Live Deye stations report wirePower positive while buying (night: load ≈ wirePower, no PV).
+  expect(deyeFlow({ batteryPower: 6450, wirePower: 2200 })).toEqual({
     batteryKw: -6.45,
     gridKw: -2.2,
   });

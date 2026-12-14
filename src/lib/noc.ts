@@ -11,6 +11,7 @@ export type NocReading = {
   grid_kw: number | null;
   soc: number | null;
   battery_v: number | null;
+  battery_kw?: number | null;
   day_pv_kwh: number | null;
 };
 export type NocStation = {

@@ -202,8 +202,8 @@ export function NocShowcase({
               <PowerFlow
                 pvKw={s.pv}
                 loadKw={s.load}
-                gridKw={s.reading?.grid_kw ?? null}
-                batteryKw={null}
+                gridKw={s.fresh ? (s.reading?.grid_kw ?? null) : null}
+                batteryKw={s.fresh ? (s.reading?.battery_kw ?? null) : null}
                 genKw={null}
                 soc={s.reading?.soc ?? null}
                 updatedAt={s.reading?.ts ?? null}

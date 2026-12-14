@@ -1403,6 +1403,7 @@ export type Database = {
       }
       system_readings: {
         Row: {
+          battery_kw: number | null
           battery_v: number | null
           day_pv_kwh: number | null
           fault_codes: string[]
@@ -1416,6 +1417,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          battery_kw?: number | null
           battery_v?: number | null
           day_pv_kwh?: number | null
           fault_codes?: string[]
@@ -1428,6 +1430,7 @@ export type Database = {
           ts: string
         }
         Update: {
+          battery_kw?: number | null
           battery_v?: number | null
           day_pv_kwh?: number | null
           fault_codes?: string[]

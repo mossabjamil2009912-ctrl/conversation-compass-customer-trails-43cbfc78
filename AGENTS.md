@@ -52,6 +52,7 @@ use the editor.
 - Use the shared stationState classifier for list and assistant saved snapshots; summarize every authorized station with timestamps, bound database concurrency, and reserve vendor lookups for one explicitly named station with saved-data fallback.
 - Keep station reports in a single-page layout with an animated HTML preview and static directional arrows in PDF; use the optional single-page export mode only for station reports, preserving quotation pagination.
 - Limit station screens and reports to operational readings and condition; omit environmental and financial metrics to keep the customer focused on system performance.
+- Store battery_kw (positive = charging) with each reading so NOC flows show battery direction; Deye wirePower is positive while buying and is negated to the shared negative-means-buying grid sign.
 - Share per-inverter readings between station overview and report, preserving provider power semantics and unavailable battery counts; Deye device power is PV while Solis device power is AC output.
 - Use the shared Shadcn calendar with an isolated Arabic date label for station daily charts, avoiding browser-native date segment reordering on mobile.
 - Use StationDisplay for both staff and customer station screens with only a desktop full-screen control; the owner removed zoom, and the laptop flow diagram sizes to viewport height so it stays fully visible.

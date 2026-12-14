@@ -15,10 +15,12 @@ const diff = (a: unknown, b: unknown, scale = 1): number | null => {
     y = deyeNum(b);
   return x == null || y == null ? null : (x - y) / scale;
 };
+const negate = (v: number | null) => (v == null ? null : v === 0 ? 0 : -v);
 /** Deye positive battery = discharge; shared view positive battery = charge. */
 export function deyeFlow(d: DeyeRecord) {
   return {
-    gridKw: deyeKw(d["wirePower"]) ?? diff(d["gridPower"], d["purchasePower"], 1000),
+    // Deye wirePower is positive while buying; the shared view uses negative = buying.
+    gridKw: negate(deyeKw(d["wirePower"])) ?? diff(d["gridPower"], d["purchasePower"], 1000),
     batteryKw:
       d["batteryPower"] != null
         ? -(deyeKw(d["batteryPower"]) ?? 0)

@@ -11,6 +11,8 @@ export type Reading = {
   gridKw: number | null;
   soc: number | null;
   batteryV: number | null;
+  /** Positive = charging, negative = discharging; null when the provider sends none. */
+  batteryKw?: number | null;
   dayPvKwh: number | null;
   faults: string[];
 };

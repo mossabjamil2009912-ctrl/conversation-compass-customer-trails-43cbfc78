@@ -61,6 +61,7 @@ export async function pollAll() {
           grid_kw: r.gridKw,
           soc: r.soc,
           battery_v: r.batteryV,
+          battery_kw: r.batteryKw ?? null,
           day_pv_kwh: r.dayPvKwh,
           fault_codes: r.faults,
         },

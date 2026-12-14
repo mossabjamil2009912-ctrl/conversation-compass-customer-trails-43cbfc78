@@ -159,6 +159,7 @@ export async function deyeReading(stationId: string): Promise<Reading> {
     gridKw: deyeFlow(d).gridKw,
     soc: num(d["batterySOC"] ?? d["batterySoc"]),
     batteryV: null,
+    batteryKw: deyeFlow(d).batteryKw,
     dayPvKwh: await deyeTodayKwh(stationId),
     faults: [],
   };

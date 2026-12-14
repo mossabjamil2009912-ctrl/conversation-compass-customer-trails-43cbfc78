@@ -36,6 +36,13 @@
       "when": 1797203228985,
       "tag": "0004_station_noc_metadata",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797213384966,
+      "tag": "0005_add_battery_kw_to_readings",
+      "breakpoints": true
     }
   ]
 }

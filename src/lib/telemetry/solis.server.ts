@@ -99,6 +99,7 @@ export async function solisStationReading(stationId: string): Promise<Reading> {
     gridKw: kw(d["psum"], d["psumStr"]),
     soc: num(d["batteryPercent"]),
     batteryV: null,
+    batteryKw: kw(d["batteryPower"], d["batteryPowerStr"]),
     dayPvKwh: kwh(d["dayEnergy"], d["dayEnergyStr"]),
     faults,
   };

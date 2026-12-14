@@ -36,7 +36,7 @@ export async function loadNoc() {
         list.slice(i, i + 4).map(async (s) => {
           const { data: reading, error: readError } = await db
             .from("system_readings")
-            .select("ts,pv_kw,load_kw,grid_kw,soc,battery_v,day_pv_kwh")
+            .select("ts,pv_kw,load_kw,grid_kw,soc,battery_v,battery_kw,day_pv_kwh")
             .eq("system_id", s.id)
             .order("ts", { ascending: false })
             .limit(1)

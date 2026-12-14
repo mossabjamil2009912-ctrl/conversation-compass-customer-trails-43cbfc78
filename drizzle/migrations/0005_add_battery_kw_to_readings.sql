@@ -1,0 +1,1 @@
+ALTER TABLE public.system_readings ADD COLUMN IF NOT EXISTS battery_kw numeric;

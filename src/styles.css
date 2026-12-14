@@ -1994,15 +1994,15 @@ body:has(.noc-screen) .app-watermark {
   display: flex;
   gap: 0.35rem;
   align-items: center;
-  color: var(--actes-ink);
+  color: #22c55e;
   font-weight: 800;
 }
 .noc-show-online i {
   width: 0.65rem;
   height: 0.65rem;
   border-radius: 999px;
-  background: var(--actes-red);
-  box-shadow: 0 0 8px var(--actes-red);
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
 }
 .noc-show-empty {
   grid-column: 1 / -1;
