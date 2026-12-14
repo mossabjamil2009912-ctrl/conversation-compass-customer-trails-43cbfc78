@@ -1,32 +1,27 @@
-# Conversation Compass Customer Trails
+# ACTES — إدارة العملاء ومتابعة المحطات
 
-https://github.com/mossabjamil2009912-ctrl/conversation-compass-customer-trails-c7de9468
+تطبيق ACTES لإدارة المحادثات والعملاء والكتالوجات والدعم ومتابعة محطات الطاقة، مبني باستخدام TanStack Start وLovable Cloud.
 
-استيرد المشروع
+**التطبيق المنشور**: https://conversation-compass-customer-trails.lovable.app
 
-وساعدني في ربط github
+## المتابعة من حساب آخر أو استعادة المشروع
 
-N8n
+ابدأ بدليل **[تسليم واستعادة مشروع ACTES](docs/ACTES_HANDOFF.md)**. يشرح ما يحفظه GitHub، وما يحتاج تصديراً منفصلاً من قاعدة البيانات والتخزين، وكيفية إعادة ربط الخدمات، وملخص قرارات التصميم ونقطة التوقف.
 
-This project was built with [Lovable](https://lovable.dev).
+> GitHub يحفظ الكود والملفات الموجودة في المستودع، لكنه لا ينقل تلقائياً بيانات قاعدة البيانات الحالية أو التخزين الخاص أو الأسرار أو محادثة Lovable.
 
-**Live app**: https://conversation-compass-customer-trails.lovable.app
+## قواعد التطوير
 
-## Build with Lovable
+- راجع `AGENTS.md` قبل تعديل البنية أو التكاملات.
+- لا تضع كلمات المرور أو مفاتيح الخدمات أو ملف `.env` في المستودع.
+- لا تعدّل الملفات المولّدة تلقائياً أو ملفات الترحيل يدوياً.
+- حافظ على تجربة ACTES المستوردة ومساراتها الحالية.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/d9ae8c8b-4c0d-419d-9a39-46204e200795).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## التشغيل محلياً
 
 ```sh
 git clone <this-repository-url>
 cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
 ```
