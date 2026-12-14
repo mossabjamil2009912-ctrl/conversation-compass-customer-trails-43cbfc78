@@ -118,8 +118,9 @@ export function NocShowcase({
     const id = setInterval(() => setClock(new Date()), 1000);
     return () => clearInterval(id);
   }, []);
-  const activeCities = working.map((s) => s.city ?? "");
   const cards: Row[] = pages[current] ?? [];
+  // Only the stations shown right now light up their city; dots move as pages rotate.
+  const activeCities = cards.map((s) => s.city ?? "");
   const critical = summary.critical;
   return (
     <section className="noc-show" aria-label="عرض المحطات العاملة">
