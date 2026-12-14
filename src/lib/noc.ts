@@ -74,3 +74,11 @@ export function nocSummary(stations: NocStation[], now: number) {
     critical: rows.filter((r) => r.critical),
   };
 }
+
+/** Stations the showcase rotates through: fresh readings classified as working. */
+export function nocWorkingPages<T extends { fresh: boolean; state: string }>(rows: T[], size = 5) {
+  const working = rows.filter((s) => s.fresh && s.state === "ok");
+  const pages: T[][] = [];
+  for (let i = 0; i < working.length; i += size) pages.push(working.slice(i, i + size));
+  return pages;
+}

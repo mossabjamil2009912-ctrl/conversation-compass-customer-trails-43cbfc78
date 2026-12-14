@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
-  Activity,
   Bell,
   BellOff,
   Maximize,
@@ -21,6 +20,7 @@ import { getNoc, saveNocMetadata } from "@/lib/noc.functions";
 import { nocSummary, type NocStation } from "@/lib/noc";
 import logo from "@/assets/actes-station-default.png.asset.json";
 import { NocStationFlow } from "./NocStationFlow";
+import { NocShowcase } from "./NocShowcase";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
 type Snapshot = { stations: NocStation[]; fetchedAt: string };
@@ -58,7 +58,7 @@ export function NocWallboard({
     [city, setCity] = useState(""),
     [vital, setVital] = useState(false);
   const [focused, setFocused] = useState<string | null>(null),
-    [motion, setMotion] = useState(true);
+    [motion] = useState(true);
   const audio = useRef<AudioContext | null>(null),
     sounded = useRef(new Set<string>());
   const q = useQuery({
@@ -276,6 +276,7 @@ export function NocWallboard({
           <p>لا يُحدد الموقع أو نوع المنشأة من اسمها تلقائياً.</p>
         </section>
       )}
+      <NocShowcase summary={summary} paused={paused} onFocus={setFocused} />
       <section className="noc-metrics" aria-label="عدادات الشبكة">
         <article className="noc-panel noc-main-metric">
           <span className="noc-eyebrow">
@@ -333,57 +334,6 @@ export function NocWallboard({
             <span>{label}</span>
           </div>
         ))}
-      </section>
-      <section className="noc-flow-wall" aria-label="تدفقات طاقة المحطات">
-        <div className="noc-flow-wall-heading">
-          <div>
-            <span className="noc-eyebrow">شبكة أكتس · مشهد الطاقة</span>
-            <h2>
-              <Activity size={24} /> تدفقات الطاقة في المحطات
-            </h2>
-          </div>
-          <button onClick={() => setMotion(!motion)} aria-pressed={!motion}>
-            {motion ? "إيقاف حركة التدفق" : "تشغيل حركة التدفق"}
-          </button>
-        </div>
-        <div className="noc-visual-grid">
-          {summary.rows.map((s) => (
-            <article
-              key={s.id}
-              className={`noc-flow-card station-${s.brand} ${s.critical ? "noc-critical" : ""}`}
-            >
-              <header>
-                <div>
-                  <span className="noc-status" data-state={s.fresh ? s.state : "stale"} />
-                  <h3>{s.name}</h3>
-                  {s.vital && <ShieldCheck size={18} />}
-                </div>
-                <button aria-label={`تكبير مخطط ${s.name}`} onClick={() => setFocused(s.id)}>
-                  <Maximize size={16} />
-                </button>
-              </header>
-              <p className="noc-flow-location">
-                {s.city || "مدينة غير مصنفة"} · <bdi>{s.brand === "deye" ? "Deye" : "Solis"}</bdi>
-              </p>
-              <NocStationFlow station={s} />
-              <footer>
-                <span
-                  className={`noc-flow-condition ${s.fresh && s.state === "ok" ? "is-working" : ""}`}
-                >
-                  {!s.fresh
-                    ? "تحتاج قراءة أحدث"
-                    : s.state === "ok"
-                      ? "تعمل"
-                      : s.state === "alert"
-                        ? "تنبيه مسجل"
-                        : "متوقفة حسب البيانات"}
-                </span>
-                <span>{time(s.reading?.ts ?? null)}</span>
-              </footer>
-            </article>
-          ))}
-        </div>
-        {!summary.rows.length && <p className="noc-empty">لا توجد محطات نشطة مسجلة بعد.</p>}
       </section>
       <div className="noc-content">
         <section className="noc-panel noc-cities">
