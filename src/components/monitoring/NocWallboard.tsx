@@ -53,7 +53,7 @@ export function NocWallboard({
     qc = useQueryClient();
   const [paused, setPaused] = useState(false),
     [settings, setSettings] = useState(false),
-    [fit, setFit] = useState(1),
+    [viewport, setViewport] = useState({ fit: 1, width: 1180, height: 820 }),
     [sound, setSound] = useState(false),
     [full, setFull] = useState(false);
   const [now, setNow] = useState(Date.parse(initial.fetchedAt)),
@@ -169,16 +169,29 @@ export function NocWallboard({
       setMessage("الصوت غير متاح في هذا المتصفح");
     }
   };
-  // Scale the whole landscape wallboard (header included) to the device width, like a laptop.
+  // Fit both axes, retaining a landscape canvas even on short or portrait screens.
   useEffect(() => {
-    const update = () => setFit(Math.min(1, window.innerWidth / 1180));
+    const update = () => {
+      const width = document.documentElement.clientWidth;
+      const height = window.visualViewport?.height ?? window.innerHeight;
+      const fit = Math.min(1, width / 1180, height / 820);
+      setViewport({
+        fit,
+        width: width / fit,
+        height: width < 1180 ? Math.min(820, height / fit) : height / fit,
+      });
+    };
     update();
     window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
+    window.visualViewport?.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("resize", update);
+      window.visualViewport?.removeEventListener("resize", update);
+    };
   }, []);
   return (
     <main
-      style={{ zoom: fit }}
+      style={{ zoom: viewport.fit, width: viewport.width, height: viewport.height }}
       className="noc-screen noc-visual noc-tv"
       dir="rtl"
       data-testid="noc-wallboard"

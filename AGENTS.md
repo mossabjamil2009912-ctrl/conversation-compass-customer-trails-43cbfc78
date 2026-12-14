@@ -64,3 +64,4 @@ use the editor.
 
 - Render NOC energy flows from freshness-filtered saved readings with shared flow direction semantics; never infer battery power from SOC or animate missing channels. Keep the NOC TV palette (ACTES charcoal and red) isolated from station and report styles; NOC cards reuse the station PowerFlow so flows match station pages.
 - Pull live NOC readings only via refreshNoc while the screen is open (no schedule, no background refetch), by owner choice.
+- Fit the entire NOC landscape canvas to both viewport axes and allocate flexible map/flow rows; keep laptop views complete without vertical scrolling or cropped diagrams.
