@@ -28,8 +28,8 @@ const CITY_POINTS: [string, number, number][] = [
 const CITY_ALIASES: Record<string, string> = {
   "أمانة العاصمة": "صنعاء",
   "امانة العاصمة": "صنعاء",
-  "اب": "إب",
-  "عمرن": "عمران",
+  اب: "إب",
+  عمرن: "عمران",
 };
 /** Map point and label for a station city such as "خمر_عمران". */
 export function mapCity(raw: string): { point: string; label: string } | null {
