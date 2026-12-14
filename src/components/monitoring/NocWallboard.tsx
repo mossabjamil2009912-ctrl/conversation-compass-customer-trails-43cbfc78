@@ -53,6 +53,7 @@ export function NocWallboard({
     qc = useQueryClient();
   const [paused, setPaused] = useState(false),
     [settings, setSettings] = useState(false),
+    [fit, setFit] = useState(1),
     [sound, setSound] = useState(false),
     [full, setFull] = useState(false);
   const [now, setNow] = useState(Date.parse(initial.fetchedAt)),
@@ -168,8 +169,16 @@ export function NocWallboard({
       setMessage("الصوت غير متاح في هذا المتصفح");
     }
   };
+  // Scale the whole landscape wallboard (header included) to the device width, like a laptop.
+  useEffect(() => {
+    const update = () => setFit(Math.min(1, window.innerWidth / 1180));
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
   return (
     <main
+      style={{ zoom: fit }}
       className="noc-screen noc-visual noc-tv"
       dir="rtl"
       data-testid="noc-wallboard"

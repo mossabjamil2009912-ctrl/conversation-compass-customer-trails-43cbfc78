@@ -122,19 +122,10 @@ export function NocShowcase({
   // Only the stations shown right now light up their city; dots move as pages rotate.
   const activeCities = cards.map((s) => s.city ?? "");
   const critical = summary.critical;
-  const fitRef = useRef<HTMLDivElement>(null);
-  const [fit, setFit] = useState(1);
-  useEffect(() => {
-    const el = fitRef.current;
-    if (!el) return;
-    const ro = new ResizeObserver(() => setFit(Math.min(1, el.clientWidth / 1100)));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
   return (
     <>
-      <div className="noc-show-scroll" ref={fitRef}>
-        <section className="noc-show" aria-label="عرض المحطات العاملة" style={{ zoom: fit }}>
+      <div className="noc-show-scroll">
+        <section className="noc-show" aria-label="عرض المحطات العاملة">
           <div className="noc-show-clock">
             <span className={live ? "noc-live is-on" : "noc-live"}>Live</span>
             <span>
