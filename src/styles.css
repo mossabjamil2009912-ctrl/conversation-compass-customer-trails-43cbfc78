@@ -2098,3 +2098,9 @@ body:has(.noc-screen) .app-watermark {
     padding-inline-start: 1rem;
   }
 }
+
+/* Silver NOC background: dark text for header items sitting directly on silver. */
+.noc-tv .noc-tv-brand h1,
+.noc-tv .noc-tv-slogan b { color: var(--actes-charcoal); }
+.noc-tv .noc-tv-brand span,
+.noc-tv .noc-tv-slogan span { color: oklch(0.4 0.01 260); }
