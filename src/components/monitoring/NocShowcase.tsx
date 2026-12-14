@@ -123,143 +123,150 @@ export function NocShowcase({
   const activeCities = cards.map((s) => s.city ?? "");
   const critical = summary.critical;
   return (
-    <section className="noc-show" aria-label="عرض المحطات العاملة">
-      <div className="noc-show-clock">
-        <span className={live ? "noc-live is-on" : "noc-live"}>Live</span>
-        <span>
-          {new Intl.DateTimeFormat("ar", {
-            timeZone: "Asia/Aden",
-            weekday: "long",
-            day: "numeric",
-            month: "long",
-          }).format(clock)}
-        </span>
-        <time dir="ltr">
-          {new Intl.DateTimeFormat("en-GB", {
-            timeZone: "Asia/Aden",
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
-          }).format(clock)}
-        </time>
-      </div>
-      <div className="noc-show-top">
-        <article className="noc-glass noc-show-total">
-          <span>
-            <Zap size={34} className="noc-bolt" /> إجمالي القدرة المغذية الآن
-          </span>
-          <strong>
-            <bdi>{total.toFixed(2)}</bdi> <small>MW</small>
-          </strong>
-          <p>
-            {working.length} محطة تعمل الآن من {summary.rows.length}
-          </p>
-          <em>طاقة مستدامة .. لحياة أفضل</em>
-        </article>
-        <div className="noc-show-map" aria-label="خريطة المدن">
-          <img src={mapImg.url} alt="خريطة اليمن ومحطات أكتس" width={1472} height={1104} />
-          {CITY_POINTS.map(([name, x, y]) => {
-            const active = activeCities.some((c) => c.includes(name));
-            return (
-              <span
-                key={name}
-                className={active ? "noc-map-city is-active" : "noc-map-city"}
-                style={{ left: `${x}%`, top: `${y}%` }}
-              >
-                <i />
-                <b>{name}</b>
-              </span>
-            );
-          })}
-        </div>
-        <article className="noc-glass noc-show-solar">
-          <img src={solarImg.url} alt="" width={1200} height={675} loading="lazy" />
-          <div>
+    <>
+      <p className="noc-rotate-hint">قم بتدوير الشاشة بالعرض لمشاهدة شاشة المحطات كاملة</p>
+      <div className="noc-show-scroll">
+        <section className="noc-show" aria-label="عرض المحطات العاملة">
+          <div className="noc-show-clock">
+            <span className={live ? "noc-live is-on" : "noc-live"}>Live</span>
             <span>
-              <Sun size={20} /> إنتاج الطاقة اليوم
+              {new Intl.DateTimeFormat("ar", {
+                timeZone: "Asia/Aden",
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+              }).format(clock)}
             </span>
-            <strong>
-              <bdi>{summary.daily == null ? "—" : (summary.daily / 1000).toFixed(2)}</bdi>{" "}
-              <small>MWh</small>
-            </strong>
-            {summary.daily == null && <p>لا توجد قراءات اليوم</p>}
+            <time dir="ltr">
+              {new Intl.DateTimeFormat("en-GB", {
+                timeZone: "Asia/Aden",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+              }).format(clock)}
+            </time>
           </div>
-        </article>
-      </div>
-      <div className="noc-show-cards" key={current}>
-        {cards.map((s) => (
-          <article key={s.id} className={`noc-glass noc-show-card station-${s.brand}`}>
-            <header>
-              <MapPin size={18} />
-              <h3>{s.name}</h3>
-              {s.vital && <ShieldCheck size={16} />}
-            </header>
-            <button
-              type="button"
-              className={`noc-show-flow station-screen station-view station-${s.brand}`}
-              aria-label={`تكبير مخطط ${s.name}`}
-              onClick={() => onFocus(s.id)}
-            >
-              <PowerFlow
-                pvKw={s.pv}
-                loadKw={s.load}
-                gridKw={s.fresh ? (s.reading?.grid_kw ?? null) : null}
-                batteryKw={s.fresh ? (s.reading?.battery_kw ?? null) : null}
-                genKw={null}
-                soc={s.reading?.soc ?? null}
-                updatedAt={s.reading?.ts ?? null}
-              />
-            </button>
-            <footer>
-              <span className="noc-show-online">
-                <i /> تعمل
+          <div className="noc-show-top">
+            <article className="noc-glass noc-show-total">
+              <span>
+                <Zap size={34} className="noc-bolt" /> إجمالي القدرة المغذية الآن
               </span>
-              <span>{s.city || "مدينة غير مصنفة"}</span>
-            </footer>
-          </article>
-        ))}
-        {!cards.length && (
-          <p className="noc-show-empty">
-            {live
-              ? "لا توجد محطات تعمل بقراءة حديثة الآن."
-              : "جارٍ جلب القراءات الحية من المحطات..."}
-          </p>
-        )}
-      </div>
-      {pages.length > 1 && (
-        <div className="noc-show-dots" aria-label="صفحات المحطات">
-          {pages.map((_, i) => (
+              <strong>
+                <bdi>{total.toFixed(2)}</bdi> <small>MW</small>
+              </strong>
+              <p>
+                {working.length} محطة تعمل الآن من {summary.rows.length}
+              </p>
+              <em>طاقة مستدامة .. لحياة أفضل</em>
+            </article>
+            <div className="noc-show-map" aria-label="خريطة المدن">
+              <img src={mapImg.url} alt="خريطة اليمن ومحطات أكتس" width={1472} height={1104} />
+              {CITY_POINTS.map(([name, x, y]) => {
+                const active = activeCities.some((c) => c.includes(name));
+                return (
+                  <span
+                    key={name}
+                    className={active ? "noc-map-city is-active" : "noc-map-city"}
+                    style={{ left: `${x}%`, top: `${y}%` }}
+                  >
+                    <i />
+                    <b>{name}</b>
+                  </span>
+                );
+              })}
+            </div>
+            <article className="noc-glass noc-show-solar">
+              <img src={solarImg.url} alt="" width={1200} height={675} loading="lazy" />
+              <div>
+                <span>
+                  <Sun size={20} /> إنتاج الطاقة اليوم
+                </span>
+                <strong>
+                  <bdi>{summary.daily == null ? "—" : (summary.daily / 1000).toFixed(2)}</bdi>{" "}
+                  <small>MWh</small>
+                </strong>
+                {summary.daily == null && <p>لا توجد قراءات اليوم</p>}
+              </div>
+            </article>
+          </div>
+          <div className="noc-show-cards" key={current}>
+            {cards.map((s) => (
+              <article key={s.id} className={`noc-glass noc-show-card station-${s.brand}`}>
+                <header>
+                  <MapPin size={18} />
+                  <h3>{s.name}</h3>
+                  {s.vital && <ShieldCheck size={16} />}
+                </header>
+                <button
+                  type="button"
+                  className={`noc-show-flow station-screen station-view station-${s.brand}`}
+                  aria-label={`تكبير مخطط ${s.name}`}
+                  onClick={() => onFocus(s.id)}
+                >
+                  <PowerFlow
+                    pvKw={s.pv}
+                    loadKw={s.load}
+                    gridKw={s.fresh ? (s.reading?.grid_kw ?? null) : null}
+                    batteryKw={s.fresh ? (s.reading?.battery_kw ?? null) : null}
+                    genKw={null}
+                    soc={s.reading?.soc ?? null}
+                    updatedAt={s.reading?.ts ?? null}
+                  />
+                </button>
+                <footer>
+                  <span className="noc-show-online">
+                    <i /> تعمل
+                  </span>
+                  <span>{s.city || "مدينة غير مصنفة"}</span>
+                </footer>
+              </article>
+            ))}
+            {!cards.length && (
+              <p className="noc-show-empty">
+                {live
+                  ? "لا توجد محطات تعمل بقراءة حديثة الآن."
+                  : "جارٍ جلب القراءات الحية من المحطات..."}
+              </p>
+            )}
+          </div>
+          {pages.length > 1 && (
+            <div className="noc-show-dots" aria-label="صفحات المحطات">
+              {pages.map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  aria-label={`الصفحة ${i + 1}`}
+                  aria-current={i === current}
+                  onClick={() => setPage(i)}
+                />
+              ))}
+            </div>
+          )}
+          <div className={`noc-show-ticker ${critical.length ? "is-alert" : ""}`} role="status">
+            <b>
+              <TriangleAlert size={22} /> تنبيهات هامة
+            </b>
+            <div>
+              <span>
+                {critical.length
+                  ? critical
+                      .map((s) => `توقف ${s.name}${s.city ? ` · ${s.city}` : ""}`)
+                      .join("   ◆   ")
+                  : `${working.length} محطة تعمل الآن   ◆   استقرار أداء المحطات   ◆   نحو مستقبل بالطاقة النظيفة`}
+              </span>
+            </div>
             <button
-              key={i}
               type="button"
-              aria-label={`الصفحة ${i + 1}`}
-              aria-current={i === current}
-              onClick={() => setPage(i)}
-            />
-          ))}
-        </div>
-      )}
-      <div className={`noc-show-ticker ${critical.length ? "is-alert" : ""}`} role="status">
-        <b>
-          <TriangleAlert size={22} /> تنبيهات هامة
-        </b>
-        <div>
-          <span>
-            {critical.length
-              ? critical.map((s) => `توقف ${s.name}${s.city ? ` · ${s.city}` : ""}`).join("   ◆   ")
-              : `${working.length} محطة تعمل الآن   ◆   استقرار أداء المحطات   ◆   نحو مستقبل بالطاقة النظيفة`}
-          </span>
-        </div>
-        <button
-          type="button"
-          className="noc-show-sound"
-          aria-pressed={ambient.on}
-          onClick={() => void ambient.toggle()}
-        >
-          {ambient.on ? <Music2 size={18} /> : <Music size={18} />}
-          {ambient.on ? "إيقاف النغمة" : "تشغيل النغمة"}
-        </button>
+              className="noc-show-sound"
+              aria-pressed={ambient.on}
+              onClick={() => void ambient.toggle()}
+            >
+              {ambient.on ? <Music2 size={18} /> : <Music size={18} />}
+              {ambient.on ? "إيقاف النغمة" : "تشغيل النغمة"}
+            </button>
+          </div>
+        </section>
       </div>
-    </section>
+    </>
   );
 }
