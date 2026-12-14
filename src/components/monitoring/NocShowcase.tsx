@@ -22,7 +22,26 @@ const CITY_POINTS: [string, number, number][] = [
   ["عدن", 29, 76],
   ["سيئون", 63, 41],
   ["المكلا", 64, 59],
+  ["المحويت", 19, 48],
 ];
+// Areas that belong to a map city (the city label keeps the area, e.g. "خمر-عمران").
+const CITY_ALIASES: Record<string, string> = {
+  "أمانة العاصمة": "صنعاء",
+  "امانة العاصمة": "صنعاء",
+  "اب": "إب",
+  "عمرن": "عمران",
+};
+/** Map point and label for a station city such as "خمر_عمران". */
+export function mapCity(raw: string): { point: string; label: string } | null {
+  const label = raw.trim().replace(/\s*[_-]\s*/g, "-");
+  if (!label) return null;
+  const parts = label.split("-").map((x) => CITY_ALIASES[x] ?? x);
+  for (let i = parts.length - 1; i >= 0; i--) {
+    const hit = CITY_POINTS.find(([n]) => parts[i]!.includes(n));
+    if (hit) return { point: hit[0], label };
+  }
+  return null;
+}
 
 function useCountUp(target: number) {
   const [value, setValue] = useState(target);
@@ -156,7 +175,7 @@ export function NocShowcase({
   }, []);
   const cards: Row[] = pages[current] ?? [];
   // Only the stations shown right now light up their city; dots move as pages rotate.
-  const activeCities = cards.map((s) => s.city ?? "");
+  const activeCities = cards.map((s) => mapCity(s.city ?? "")).filter((c) => c != null);
   const critical = summary.critical;
   return (
     <>
@@ -194,7 +213,8 @@ export function NocShowcase({
             <div className="noc-show-map" aria-label="خريطة المدن">
               <img src={mapImg.url} alt="خريطة اليمن ومحطات أكتس" width={1472} height={1104} />
               {CITY_POINTS.map(([name, x, y]) => {
-                const active = activeCities.some((c) => c.includes(name));
+                const hits = activeCities.filter((c) => c.point === name);
+                const active = hits.length > 0;
                 // Only cities of the stations on screen are drawn.
                 if (!active) return null;
                 return (
@@ -204,7 +224,7 @@ export function NocShowcase({
                     style={{ left: `${x}%`, top: `${y}%` }}
                   >
                     <i />
-                    <b>{name}</b>
+                    <b>{[...new Set(hits.map((h) => h.label))].join(" · ")}</b>
                   </span>
                 );
               })}
