@@ -2076,7 +2076,7 @@ body:has(.noc-screen) .app-watermark {
   }
 }
 /* Landscape-only wallboard: never stack; small screens scroll sideways, portrait shows a rotate hint. */
-.noc-show-scroll { overflow-x: auto; }
+.noc-show-scroll { overflow: hidden; }
 .noc-show { min-width: 1100px; }
 .noc-rotate-hint { display: none; }
 @media (orientation: portrait) and (max-width: 900px) {
