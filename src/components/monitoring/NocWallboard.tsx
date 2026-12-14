@@ -13,10 +13,13 @@ import {
   Sun,
   ArrowRight,
   Volume2,
+  Play,
+  Pause,
+  LogOut,
 } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { getNoc, saveNocMetadata } from "@/lib/noc.functions";
+import { getNoc, refreshNoc, saveNocMetadata } from "@/lib/noc.functions";
 import { nocSummary, type NocStation } from "@/lib/noc";
 import logo from "@/assets/actes-station-default.png.asset.json";
 import { NocStationFlow } from "./NocStationFlow";
@@ -70,6 +73,22 @@ export function NocWallboard({
     staleTime: 30_000,
     refetchInterval: paused ? false : 60_000,
     refetchIntervalInBackground: true,
+  });
+  const refresh = useServerFn(refreshNoc);
+  // Live pull only while this screen is open; stops when hidden or closed.
+  const live = useQuery({
+    queryKey: ["noc-live"],
+    queryFn: async () => {
+      const snap = await refresh({ data: { pw } });
+      qc.setQueryData(["noc"], snap);
+      return snap.fetchedAt;
+    },
+    meta: { private: true },
+    retry: false,
+    staleTime: 0,
+    gcTime: 0,
+    refetchInterval: paused ? false : 5 * 60_000,
+    refetchIntervalInBackground: false,
   });
   const summary = nocSummary(q.data.stations, now);
   const selected = summary.rows.find((s) => s.id === focused);
@@ -151,76 +170,74 @@ export function NocWallboard({
   };
   return (
     <main
-      className="noc-screen noc-visual"
+      className="noc-screen noc-visual noc-tv"
       dir="rtl"
       data-testid="noc-wallboard"
       data-motion={motion}
     >
-      <header className="noc-header">
-        <div className="noc-identity">
+      <header className="noc-tv-header">
+        <div className="noc-tv-brand">
           <img src={logo.url} width={150} height={88} alt="أكتس ACTES" fetchPriority="high" />
           <div>
-            <span className="noc-eyebrow">مركز المراقبة الموحد</span>
             <h1>شاشة المحطات</h1>
-            <span className="noc-subtitle" dir="ltr">
-              ACTES · OPERATIONS CENTER
-            </span>
+            <span dir="ltr">ACTES NOC · National Operations Center</span>
           </div>
         </div>
-        <div className="noc-toolbar">
-          <span className="noc-connection">
-            <i />
-            {paused ? "التحديث متوقف مؤقتاً" : q.isError ? "تعذر التحديث" : "تحديث كل دقيقة"}
-          </span>
-          <button aria-label="تحديث الآن" disabled={q.isFetching} onClick={() => void q.refetch()}>
-            <RefreshCw size={18} />
+        <div className="noc-tv-slogan">
+          <b>نحو مستقبل بالطاقة النظيفة</b>
+          <span dir="ltr">Powering The Future</span>
+        </div>
+        <div className="noc-tv-tools">
+          <button
+            aria-label="تحديث الآن"
+            disabled={live.isFetching}
+            onClick={() => void live.refetch()}
+          >
+            <RefreshCw size={15} className={live.isFetching ? "animate-spin" : ""} />
           </button>
           <button
             aria-label={paused ? "استئناف التحديث" : "إيقاف التحديث مؤقتاً"}
             onClick={() => setPaused(!paused)}
           >
-            {paused ? "استئناف" : "إيقاف مؤقت"}
+            {paused ? <Play size={15} /> : <Pause size={15} />}
           </button>
           <button
             aria-label={sound ? "كتم صوت التنبيهات" : "تفعيل صوت التنبيهات"}
             aria-pressed={sound}
             onClick={() => void toggleSound()}
           >
-            {sound ? <Volume2 size={18} /> : <BellOff size={18} />}
+            {sound ? <Volume2 size={15} /> : <BellOff size={15} />}
           </button>
           <button
             aria-label="تصنيف المحطات"
             aria-pressed={settings}
             onClick={() => setSettings(!settings)}
           >
-            <Settings size={18} />
+            <Settings size={15} />
           </button>
           <button
             aria-label={full ? "الخروج من ملء الشاشة" : "ملء الشاشة"}
             onClick={() => void toggleFull()}
           >
-            {full ? <Minimize size={18} /> : <Maximize size={18} />}
+            {full ? <Minimize size={15} /> : <Maximize size={15} />}
           </button>
+          <Link to="/" aria-label="الرئيسية">
+            <ArrowRight size={15} />
+          </Link>
           <button
+            aria-label="خروج"
             onClick={() => {
               qc.removeQueries({ queryKey: ["noc"] });
               onLogout();
             }}
           >
-            خروج
+            <LogOut size={15} />
           </button>
         </div>
       </header>
-      <div className="noc-update">
-        <span>آخر جلب: {time(q.data.fetchedAt)} · توقيت اليمن</span>
-        <span>القراءات محفوظة من مصادر المحطات؛ التحديث لا يعني وصول قياس جديد.</span>
-      </div>
-      {(message || q.isError || paused) && (
+      {(message || live.isError) && (
         <p className="noc-notice" role="status">
-          {message ||
-            (q.isError
-              ? "تعذر التحديث؛ الأرقام أدناه من آخر جلب ناجح، وتُستبعد القراءات القديمة تلقائياً."
-              : "التحديث متوقف مؤقتاً؛ القراءات القديمة لا تدخل في عدادات القدرة.")}
+          {message || "تعذر جلب القراءات الحية؛ المعروض من آخر قراءات محفوظة."}
         </p>
       )}
       {settings && (
@@ -276,144 +293,7 @@ export function NocWallboard({
           <p>لا يُحدد الموقع أو نوع المنشأة من اسمها تلقائياً.</p>
         </section>
       )}
-      <NocShowcase summary={summary} paused={paused} onFocus={setFocused} />
-      <section className="noc-metrics" aria-label="عدادات الشبكة">
-        <article className="noc-panel noc-main-metric">
-          <span className="noc-eyebrow">
-            <Sun size={20} /> إجمالي قدرة الألواح الآن
-          </span>
-          <div className="noc-power">
-            <bdi>{number(summary.pv, 1000)}</bdi>
-            <span>ميجاوات</span>
-          </div>
-          <p>مجموع توليد الألواح المقاس · دون إضافة قدرة الأحمال</p>
-          <div className="noc-meter">
-            <span
-              style={{
-                width: `${summary.rows.length ? (summary.fresh / summary.rows.length) * 100 : 0}%`,
-              }}
-            />
-          </div>
-          <small>
-            {summary.rows.filter((s) => s.pv != null).length} من {summary.rows.length} محطة لديها
-            قراءة قدرة خلال 15 دقيقة
-          </small>
-        </article>
-        <article className="noc-panel noc-side-metric">
-          <span className="noc-eyebrow">
-            <Zap size={20} /> إجمالي تغذية الأحمال الآن
-          </span>
-          <strong>
-            <bdi>{number(summary.load, 1000)}</bdi> <small>ميجاوات</small>
-          </strong>
-          <p>من جميع المصادر، وليست كلها طاقة شمسية</p>
-        </article>
-        <article className="noc-panel noc-side-metric">
-          <span className="noc-eyebrow">
-            <Sun size={20} /> إنتاج الألواح اليوم
-          </span>
-          <strong>
-            <bdi>{number(summary.daily, 1000)}</bdi> <small>ميجاوات ساعة</small>
-          </strong>
-          <p>
-            آخر إنتاج مسجل اليوم بتوقيت اليمن · {summary.rows.filter((s) => s.daily != null).length}{" "}
-            محطة
-          </p>
-        </article>
-      </section>
-      <section className="noc-counts" aria-label="حالة المحطات">
-        {[
-          ["المحطات المراقبة", summary.rows.length],
-          ["تعمل حسب آخر حالة", summary.working],
-          ["قراءات خلال 15 دقيقة", summary.fresh],
-          ["منشآت حيوية", summary.rows.filter((s) => s.vital).length],
-          ["تنبيهات حيوية حديثة", summary.critical.length],
-        ].map(([label, value]) => (
-          <div key={label}>
-            <b>{value}</b>
-            <span>{label}</span>
-          </div>
-        ))}
-      </section>
-      <div className="noc-content">
-        <section className="noc-panel noc-cities">
-          <h2>
-            <MapPin size={22} /> انتشار شبكة أكتس <span>حسب المدن المسجلة</span>
-          </h2>
-          {!cities.length ? (
-            <p className="noc-empty">لا توجد محطات نشطة مسجلة بعد.</p>
-          ) : (
-            <div className="noc-city-grid">
-              {cities.map((city) => {
-                const rows = summary.rows.filter((s) => (s.city || "غير مصنفة") === city),
-                  pv = rows.some((s) => s.pv != null)
-                    ? rows.reduce((a, s) => a + (s.pv ?? 0), 0)
-                    : null,
-                  critical = rows.filter((s) => s.critical).length;
-                return (
-                  <article key={city} className={`noc-city ${critical ? "noc-critical" : ""}`}>
-                    <div className="noc-city-heading">
-                      <MapPin size={18} />
-                      <h3>{city}</h3>
-                      <b>{rows.length}</b>
-                    </div>
-                    <strong>
-                      <bdi>{number(pv)}</bdi> <small>كيلووات ألواح</small>
-                    </strong>
-                    <div
-                      className="noc-city-dots"
-                      aria-label={`${rows.filter((s) => s.state === "ok").length} محطة تعمل`}
-                    >
-                      {rows.map((s) => (
-                        <span title={s.name} key={s.id} data-state={s.fresh ? s.state : "stale"} />
-                      ))}
-                    </div>
-                    <p>
-                      {rows.filter((s) => s.state === "ok").length} تعمل ·{" "}
-                      {rows.filter((s) => s.vital).length} حيوية
-                      {critical ? ` · ${critical} تنبيه` : ""}
-                    </p>
-                  </article>
-                );
-              })}
-            </div>
-          )}
-          <p className="noc-footnote">
-            المدينة غير المسجلة تظهر ضمن «غير مصنفة»؛ لا نضع نقاطاً جغرافية تقديرية.
-          </p>
-        </section>
-        <section className="noc-panel noc-alerts" aria-label="تنبيهات المنشآت الحيوية">
-          <h2>
-            <Bell size={22} /> مراقبة المنشآت الحيوية <span>{summary.critical.length}</span>
-          </h2>
-          {summary.critical.length ? (
-            summary.critical.map((s) => (
-              <article key={s.id} className="noc-alert noc-critical">
-                <b>{s.name}</b>
-                <span>{s.city || "مدينة غير محددة"}</span>
-                {s.alerts
-                  .filter((a) => a.kind === "fault" || a.kind === "offline")
-                  .map((a) => (
-                    <p key={a.id}>
-                      {a.detail || (a.kind === "fault" ? "عطل مسجل" : "تنبيه اتصال مسجل")} ·{" "}
-                      {time(a.opened_at)}
-                    </p>
-                  ))}
-                <small>وقت القراءة: {time(s.reading?.ts ?? null)}</small>
-              </article>
-            ))
-          ) : (
-            <div className="noc-empty">
-              <ShieldCheck size={42} />
-              <h3>لا توجد تنبيهات حيوية حديثة</h3>
-              <p>هذا لا يثبت سلامة المحطات ذات القراءات المفقودة.</p>
-            </div>
-          )}
-          <p className="noc-footnote">
-            الحمل المتغذي لا يطلق إنذار توقف. البيانات المفقودة تعني أن الحالة تحتاج تحققاً.
-          </p>
-        </section>
-      </div>
+      <NocShowcase summary={summary} paused={paused} live={live.isSuccess} onFocus={setFocused} />
       <Dialog
         open={!!selected}
         onOpenChange={(open) => {
@@ -432,21 +312,6 @@ export function NocWallboard({
           )}
         </DialogContent>
       </Dialog>
-      <footer
-        className={`noc-event-strip ${summary.critical.length ? "noc-critical" : ""}`}
-        role={summary.critical.length ? "alert" : "status"}
-      >
-        <Bell size={20} />
-        <b>{summary.critical.length ? "تنبيه منشأة حيوية" : "سجل المراقبة"}</b>
-        <span>
-          {summary.critical.length
-            ? summary.critical.map((s) => s.name).join(" · ")
-            : `${summary.fresh} قراءة حديثة من ${summary.rows.length} محطة · ${summary.rows.length - summary.fresh} تحتاج قراءة أحدث`}
-        </span>
-        <Link to="/">
-          <ArrowRight size={16} /> الرئيسية
-        </Link>
-      </footer>
     </main>
   );
 }

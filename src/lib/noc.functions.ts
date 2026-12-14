@@ -31,3 +31,12 @@ export const saveNocMetadata = createServerFn({ method: "POST" })
     if (error) throw new Error("تعذر حفظ التصنيف");
     return { ok: true };
   });
+/** Live pull from Deye/Solis, run only while the stations screen is open (no background schedule). */
+export const refreshNoc = createServerFn({ method: "POST" })
+  .inputValidator((d) => access.parse(d))
+  .handler(async () => {
+    const { pollAll } = await import("./telemetry/poll.server");
+    const { loadNoc } = await import("./noc.server");
+    await pollAll().catch((e) => console.error("noc refresh", e instanceof Error ? e.message : e));
+    return loadNoc();
+  });
