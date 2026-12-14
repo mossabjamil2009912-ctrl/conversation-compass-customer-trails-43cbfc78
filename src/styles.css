@@ -2050,10 +2050,6 @@ body:has(.noc-screen) .app-watermark {
 .noc-show-ticker.is-alert b {
   animation: noc-blink 1s steps(2) infinite;
 }
-/* Informational topics scroll with a charcoal label instead of the red alert one. */
-.noc-show-ticker.is-info b {
-  background: var(--actes-charcoal);
-}
 .noc-tv .noc-show-sound {
   flex-shrink: 0;
   display: flex;
@@ -2080,9 +2076,15 @@ body:has(.noc-screen) .app-watermark {
   }
 }
 /* Landscape-only wallboard: never stack; small screens scroll sideways, portrait shows a rotate hint. */
-.noc-show-scroll { overflow: hidden; }
-.noc-show { min-width: 1100px; }
-.noc-rotate-hint { display: none; }
+.noc-show-scroll {
+  overflow: hidden;
+}
+.noc-show {
+  min-width: 1100px;
+}
+.noc-rotate-hint {
+  display: none;
+}
 @media (orientation: portrait) and (max-width: 900px) {
   .noc-rotate-hint {
     display: block;
@@ -2109,9 +2111,13 @@ body:has(.noc-screen) .app-watermark {
 
 /* Silver NOC background: dark text for header items sitting directly on silver. */
 .noc-tv .noc-tv-brand h1,
-.noc-tv .noc-tv-slogan b { color: var(--actes-charcoal); }
+.noc-tv .noc-tv-slogan b {
+  color: var(--actes-charcoal);
+}
 .noc-tv .noc-tv-brand span,
-.noc-tv .noc-tv-slogan span { color: oklch(0.4 0.01 260); }
+.noc-tv .noc-tv-slogan span {
+  color: oklch(0.4 0.01 260);
+}
 
 /* Silver NOC, light design: only station flow cards are framed; everything else sits openly on silver. */
 .noc-tv {
@@ -2127,8 +2133,13 @@ body:has(.noc-screen) .app-watermark {
   border-color: oklch(1 0 0 / 0.7);
   box-shadow: 0 2px 10px oklch(0.4 0.01 260 / 0.12);
 }
-.noc-live { background: oklch(0.7 0.008 260); color: white; }
-.noc-live.is-on { color: white; }
+.noc-live {
+  background: oklch(0.7 0.008 260);
+  color: white;
+}
+.noc-live.is-on {
+  color: white;
+}
 .noc-show-total.noc-glass,
 .noc-show-solar.noc-glass {
   background: none;
@@ -2143,38 +2154,73 @@ body:has(.noc-screen) .app-watermark {
   text-shadow: none;
   filter: drop-shadow(0 4px 10px color-mix(in oklch, var(--actes-red) 30%, transparent));
 }
-.noc-show-total span { color: var(--actes-ink); }
-.noc-show-total em { color: var(--actes-red); }
+.noc-show-total span {
+  color: var(--actes-ink);
+}
+.noc-show-total em {
+  color: var(--actes-red);
+}
 .noc-show-map img {
   mix-blend-mode: multiply;
   filter: invert(1) hue-rotate(180deg) saturate(1.4);
   opacity: 0.85;
 }
-.noc-map-city b { color: var(--actes-ink); text-shadow: 0 1px 2px white; }
-.noc-show-solar { align-items: center; justify-content: center; min-height: 0; }
-.noc-show-solar img { display: none; }
+.noc-map-city b {
+  color: var(--actes-ink);
+  text-shadow: 0 1px 2px white;
+}
+.noc-show-solar {
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+.noc-show-solar img {
+  display: none;
+}
 .noc-show-solar div {
   background: none;
   text-align: center;
   border-inline-start: 4px solid var(--actes-red);
 }
-.noc-show-solar span { justify-content: center; color: oklch(0.6 0.15 60); }
-.noc-show-solar strong { font-size: 3.4rem; color: var(--actes-ink); }
-.noc-show-card.noc-glass { background: oklch(1 0 0 / 0.95); backdrop-filter: none; }
-.noc-show-card h3 { color: var(--actes-ink); }
-.noc-show-online { color: #16a34a; }
-.noc-show-online i { background: #16a34a; box-shadow: 0 0 8px #16a34a; }
-.noc-tv .noc-show-dots button { background: oklch(0.7 0.008 260); }
+.noc-show-solar span {
+  justify-content: center;
+  color: oklch(0.6 0.15 60);
+}
+.noc-show-solar strong {
+  font-size: 3.4rem;
+  color: var(--actes-ink);
+}
+.noc-show-card.noc-glass {
+  background: oklch(1 0 0 / 0.95);
+  backdrop-filter: none;
+}
+.noc-show-card h3 {
+  color: var(--actes-ink);
+}
+.noc-show-online {
+  color: #16a34a;
+}
+.noc-show-online i {
+  background: #16a34a;
+  box-shadow: 0 0 8px #16a34a;
+}
+.noc-tv .noc-show-dots button {
+  background: oklch(0.7 0.008 260);
+}
 .noc-show-ticker {
   background: oklch(1 0 0 / 0.6);
   border-color: oklch(1 0 0 / 0.8);
   color: var(--actes-ink);
 }
-.noc-show-ticker b { color: white; }
+.noc-show-ticker b {
+  color: white;
+}
 .noc-show-map img {
   mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, black 55%, transparent 100%);
 }
-.noc-map-city i { border-color: white; }
+.noc-map-city i {
+  border-color: white;
+}
 .noc-map-city b {
   background: oklch(1 0 0 / 0.85);
   border-color: oklch(0.82 0.006 260);
@@ -2182,15 +2228,30 @@ body:has(.noc-screen) .app-watermark {
   text-shadow: none;
   box-shadow: 0 1px 4px oklch(0.4 0.01 260 / 0.18);
 }
-.noc-map-city.is-active b { color: var(--actes-red); }
+.noc-map-city.is-active b {
+  color: var(--actes-red);
+}
 
 /* Wallboard keeps its laptop width and is zoomed as a whole; logo sits transparently on silver. */
-.noc-tv { min-width: 1180px; }
-.noc-tv .noc-tv-brand img { background: none; box-shadow: none; padding: 0; mix-blend-mode: multiply; }
-body:has(.noc-tv) { background: oklch(0.84 0.005 260); }
+.noc-tv {
+  min-width: 1180px;
+}
+.noc-tv .noc-tv-brand img {
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  mix-blend-mode: multiply;
+}
+body:has(.noc-tv) {
+  background: oklch(0.84 0.005 260);
+}
 
 /* The dot itself sits on the city coordinate; the label hangs beside it. */
-.noc-map-city { transform: translate(-0.35rem, -50%); }
+.noc-map-city {
+  transform: translate(-0.35rem, -50%);
+}
 
 /* Larger ACTES logo in the wallboard header. */
-.noc-tv .noc-tv-brand img { width: 220px; }
+.noc-tv .noc-tv-brand img {
+  width: 220px;
+}
