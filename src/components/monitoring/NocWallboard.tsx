@@ -161,7 +161,7 @@ export function NocWallboard({
           <img src={logo.url} width={150} height={88} alt="أكتس ACTES" fetchPriority="high" />
           <div>
             <span className="noc-eyebrow">مركز المراقبة الموحد</span>
-            <h1>غرفة عمليات أكتس</h1>
+            <h1>شاشة المحطات</h1>
             <span className="noc-subtitle" dir="ltr">
               ACTES · OPERATIONS CENTER
             </span>

@@ -8,12 +8,12 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/noc")({
   head: () => ({
     meta: [
-      { title: "غرفة عمليات أكتس | ACTES NOC" },
+      { title: "شاشة المحطات | ACTES NOC" },
       {
         name: "description",
-        content: "غرفة عمليات أكتس لمراقبة المحطات والمدن والمنشآت الحيوية من القراءات المسجلة.",
+        content: "شاشة المحطات لمراقبة المحطات والمدن والمنشآت الحيوية من القراءات المسجلة.",
       },
-      { property: "og:title", content: "غرفة عمليات أكتس" },
+      { property: "og:title", content: "شاشة المحطات" },
       { property: "og:description", content: "مركز المراقبة الموحد لشبكة محطات أكتس." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -38,7 +38,7 @@ function NocPage() {
     <main dir="rtl" className="noc-screen noc-gate">
       <div className="noc-panel">
         <span className="noc-eyebrow">ACTES NOC</span>
-        <h1>غرفة عمليات أكتس</h1>
+        <h1>شاشة المحطات</h1>
         {enter.isError ? (
           <>
             <p role="alert">تعذر تحميل المحطات؛ تحقق من الاتصال.</p>

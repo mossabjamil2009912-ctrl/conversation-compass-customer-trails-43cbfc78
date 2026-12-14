@@ -150,6 +150,12 @@ export function AccessLogin({
             <ArrowRight />
           </Button>
           <h1 className="text-base font-bold">متابعة محطات العملاء</h1>
+          <Button variant="outline" size="sm" className="h-8 shrink-0 px-2 text-xs" asChild>
+            <Link to="/noc">
+              <Activity />
+              شاشة المحطات
+            </Link>
+          </Button>
           <span className="logo-fx ms-auto">
             <img src={logo} alt="أكتس" className="h-9 w-auto" />
           </span>
@@ -233,12 +239,6 @@ export function AccessLogin({
             >
               <Activity />
               متابعة محطات العملاء
-            </Button>
-            <Button variant="outline" className="h-14 justify-start px-5" asChild>
-              <Link to="/noc">
-                <Activity />
-                غرفة عمليات أكتس
-              </Link>
             </Button>
             <Button
               variant={section === "admin" ? "default" : "outline"}
